@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Little Light | Hagar Abdellatif</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="little-light-page">
+
+    <!-- Header -->
+    <header class="top">
+
+        <h1 class="logo">Hagar Abdellatif</h1>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../portfolio.html">Portfolio</a>
+            <a href="../about.html">About</a>
+            <a href="../contact.html">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Project Details -->
+    <main class="project-details">
+
+        <!-- Back to Portfolio -->
+        <a href="../portfolio.html" class="back-to-portfolio">
+            <span>←</span>
+            Back to portfolio
+        </a>
+
+
+        <!-- Project Title -->
+        <h1 class="project-title">
+            The Little Light
+        </h1>
+
+
+        <!-- Main Animated GIF -->
+        <div class="project-main-image">
+
+            <img
+                src="../images/Digital Illustration./TheLittleLight.gif"
+                alt="The Little Light Illustration"
+                id="mainProjectImage"
+            >
+
+        </div>
+
+
+        <!-- Project Description -->
+        <div class="project-description">
+
+            <p>
+                The Little Light is about protecting hope during
+                difficult moments. Through a small character
+                and a glowing light, the story explores the idea
+                of holding on to something meaningful even
+                when facing fear, uncertainty, and challenges.
+            </p>
+
+            <p>
+                The project uses illustration and visual
+                storytelling to express how a small light can
+                represent hope, strength, and the courage to
+                keep going.
+            </p>
+
+        </div>
+
+
+        <!-- Detail Images -->
+        <div class="project-details-images">
+
+            <!-- Plant and Glowing Light -->
+            <div class="detail-image detail-left">
+
+                <img
+                    src="../images/Digital Illustration./smallones.jpg"
+                    alt="Glowing plant and magical light"
+                >
+
+            </div>
+
+
+            <!-- Girl Face and Hat -->
+            <div class="detail-image detail-right">
+
+                <img
+                    src="../images/Digital Illustration./smallones.jpg"
+                    alt="Girl face and hat illustration detail"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- Project Information -->
+        <div class="project-information">
+
+            <div>
+                <h3>Category :</h3>
+                <p>Digital Illustration</p>
+            </div>
+
+            <div>
+                <h3>Year :</h3>
+                <p>2026</p>
+            </div>
+
+            <div>
+                <h3>Tools :</h3>
+                <p>Photoshop</p>
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="project-footer"></footer>
+
+
+    <!-- Image Lightbox -->
+    <div class="image-lightbox" id="imageLightbox">
+
+        <button
+            class="close-lightbox"
+            id="closeLightbox"
+            aria-label="Close image"
+        >
+            &times;
+        </button>
+
+        <img
+            id="lightboxImage"
+            alt="Enlarged project illustration"
+        >
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        // Select Elements
+        const mainImage = document.getElementById("mainProjectImage");
+
+        const lightbox = document.getElementById("imageLightbox");
+
+        const lightboxImage = document.getElementById("lightboxImage");
+
+        const closeButton = document.getElementById("closeLightbox");
+
+
+        // Open Image When Clicked
+        mainImage.addEventListener("click", function () {
+
+            lightboxImage.src = mainImage.src;
+
+            lightboxImage.alt = mainImage.alt;
+
+            lightbox.classList.add("active");
+
+        });
+
+
+        // Close Using X Button
+        closeButton.addEventListener("click", function () {
+
+            lightbox.classList.remove("active");
+
+        });
+
+
+        // Close When Clicking Outside Image
+        lightbox.addEventListener("click", function (event) {
+
+            if (event.target === lightbox) {
+
+                lightbox.classList.remove("active");
+
+            }
+
+        });
+
+
+        // Close Using Escape Key
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+
+                lightbox.classList.remove("active");
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

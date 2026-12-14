@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Egyptian Countryside | Hagar Abdellatif</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="egyptian-countryside-page">
+
+    <!-- Header -->
+    <header class="top">
+
+        <h1 class="logo">Hagar Abdellatif</h1>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../portfolio.html">Portfolio</a>
+            <a href="../about.html">About</a>
+            <a href="../contact.html">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Project Details -->
+    <main class="project-details">
+
+        <!-- Back to Portfolio -->
+        <a href="../portfolio.html" class="back-to-portfolio">
+            <span>←</span>
+            Back to portfolio
+        </a>
+
+
+        <!-- Project Title -->
+        <h1 class="project-title">
+            Egyptian Countryside
+        </h1>
+
+
+        <!-- Main Project Image -->
+        <div class="project-main-image">
+
+            <img
+                src="../images/Digital Illustration./egyptianCountryside.jpg"
+                alt="Egyptian Countryside Digital Illustration"
+                id="mainProjectImage"
+            >
+
+        </div>
+
+
+        <!-- Project Description -->
+        <div class="project-description">
+
+            <p>
+                This digital illustration captures the atmosphere
+                of a traditional Egyptian village, highlighting
+                the beauty of everyday life and the connection
+                between people and their surroundings. The scene
+                brings together village houses, palm trees, a
+                peaceful riverside, and familiar daily activities,
+                creating a warm and lively representation of
+                rural Egyptian life.
+            </p>
+
+            <p>
+                Through its detailed environment, natural colors,
+                and storytelling elements, the illustration
+                celebrates the cultural character of the Egyptian
+                countryside and the simple moments that make
+                it unique.
+            </p>
+
+        </div>
+
+
+        <!-- Detail Images -->
+        <div class="project-details-images">
+
+            <!-- First Detail: Cat and Tree -->
+            <div class="detail-image detail-left">
+
+                <img
+                    src="../images/Digital Illustration./egyptianCountryside.jpg"
+                    alt="Close-up of the cat and tree in the Egyptian village"
+                >
+
+            </div>
+
+
+            <!-- Second Detail: Children and Nile -->
+            <div class="detail-image detail-right">
+
+                <img
+                    src="../images/Digital Illustration./egyptianCountryside.jpg"
+                    alt="Close-up of the children and riverside in the Egyptian village"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- Project Information -->
+        <div class="project-information">
+
+            <div>
+                <h3>Category :</h3>
+                <p>Digital Illustration</p>
+            </div>
+
+            <div>
+                <h3>Year :</h3>
+                <p>2026</p>
+            </div>
+
+            <div>
+                <h3>Tools :</h3>
+                <p>Photoshop</p>
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="project-footer"></footer>
+
+
+    <!-- Image Lightbox -->
+    <div class="image-lightbox" id="imageLightbox">
+
+        <button
+            class="close-lightbox"
+            id="closeLightbox"
+            aria-label="Close image"
+        >
+            &times;
+        </button>
+
+        <img
+            id="lightboxImage"
+            alt="Enlarged Egyptian Countryside illustration"
+        >
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        const mainImage = document.getElementById("mainProjectImage");
+        const lightbox = document.getElementById("imageLightbox");
+        const lightboxImage = document.getElementById("lightboxImage");
+        const closeButton = document.getElementById("closeLightbox");
+
+
+        // Open Image
+        mainImage.addEventListener("click", function () {
+
+            lightboxImage.src = mainImage.src;
+            lightboxImage.alt = mainImage.alt;
+
+            lightbox.classList.add("active");
+
+        });
+
+
+        // Close Using X Button
+        closeButton.addEventListener("click", function () {
+
+            lightbox.classList.remove("active");
+
+        });
+
+
+        // Close When Clicking Outside Image
+        lightbox.addEventListener("click", function (event) {
+
+            if (event.target === lightbox) {
+                lightbox.classList.remove("active");
+            }
+
+        });
+
+
+        // Close Using Escape Key
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+                lightbox.classList.remove("active");
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

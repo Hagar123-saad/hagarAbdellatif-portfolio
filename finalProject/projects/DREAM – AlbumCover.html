@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dream | Hagar Abdellatif</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="dream-page">
+
+    <!-- Header -->
+    <header class="top">
+        <h1 class="logo">Hagar Abdellatif</h1>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../portfolio.html">Portfolio</a>
+            <a href="../about.html">About</a>
+            <a href="../contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Project Details -->
+    <main class="project-details">
+
+        <a href="../portfolio.html" class="back-to-portfolio">
+            ← Back to portfolio
+        </a>
+
+        <h1 class="project-title">Dream</h1>
+
+        <!-- Main Image -->
+        <div class="project-main-image">
+            <img
+                src="../images/graphic design /dreem.jpg"
+                alt="Dream digital artwork"
+                id="mainProjectImage"
+            >
+        </div>
+
+        <!-- Description -->
+        <div class="project-description">
+
+            <p>
+                Dream is a digital artwork that explores the connection
+                between human emotions, imagination, and nature.
+                The composition combines a portrait with natural elements,
+                creating a layered and dreamlike visual atmosphere.
+            </p>
+
+            <p>
+                Through the use of soft tones, overlapping imagery,
+                birds, and forest landscapes, the artwork creates
+                a sense of reflection, freedom, and escape into
+                an imagined world.
+            </p>
+
+        </div>
+
+        <!-- Detail Images -->
+        <div class="project-details-images">
+
+            <div class="detail-image detail-left">
+                <img
+                    src="../images/graphic design /dreem.jpg"
+                    alt="Dream artwork portrait detail"
+                >
+            </div>
+
+            <div class="detail-image detail-right">
+                <img
+                    src="../images/graphic design /dreem.jpg"
+                    alt="Dream artwork nature detail"
+                >
+            </div>
+
+        </div>
+
+        <!-- Project Information -->
+        <div class="project-information">
+
+            <div>
+                <h3>Category:</h3>
+                <p>Digital Illustration</p>
+            </div>
+
+            <div>
+                <h3>Year:</h3>
+                <p>2026</p>
+            </div>
+
+            <div>
+                <h3>Tools:</h3>
+                <p>Adobe Photoshop</p>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="project-footer"></footer>
+
+    <!-- Image Lightbox -->
+    <div class="image-lightbox" id="imageLightbox">
+
+        <button
+            class="close-lightbox"
+            id="closeLightbox"
+            aria-label="Close"
+        >
+            &times;
+        </button>
+
+        <img id="lightboxImage" alt="Enlarged Dream artwork">
+
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+
+        const mainImage = document.getElementById("mainProjectImage");
+        const lightbox = document.getElementById("imageLightbox");
+        const lightboxImage = document.getElementById("lightboxImage");
+        const closeButton = document.getElementById("closeLightbox");
+
+        mainImage.addEventListener("click", function () {
+
+            lightboxImage.src = mainImage.src;
+            lightboxImage.alt = mainImage.alt;
+
+            lightbox.classList.add("active");
+
+        });
+
+        closeButton.addEventListener("click", function () {
+
+            lightbox.classList.remove("active");
+
+        });
+
+        lightbox.addEventListener("click", function (event) {
+
+            if (event.target === lightbox) {
+                lightbox.classList.remove("active");
+            }
+
+        });
+
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+                lightbox.classList.remove("active");
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

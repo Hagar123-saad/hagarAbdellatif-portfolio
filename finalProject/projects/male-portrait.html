@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Gaze | Hagar Abdellatif</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+</head>
+
+<body class="male-portrait-page">
+
+    <!-- HEADER -->
+
+    <header>
+        <div class="logo">Hagar Abdellatif</div>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../portfolio.html">Portfolio</a>
+            <a href="../about.html">About</a>
+            <a href="../contact.html">Contact</a>
+        </nav>
+    </header>
+
+
+    <!-- PROJECT DETAILS -->
+
+    <main class="project-details">
+
+        <!-- Back to Portfolio -->
+        <a href="../portfolio.html" class="back-to-portfolio">
+            ← Back to Portfolio
+        </a>
+
+
+        <!-- Project Title -->
+        <h1 class="project-title">The Gaze</h1>
+
+
+        <!-- Main Image -->
+        <div class="project-main-image">
+            <img
+                src="../images/hand-drwaing/male-portrait.png"
+                alt="Realistic graphite pencil portrait of a man"
+                onclick="openLightbox(this.src)"
+            >
+        </div>
+
+
+        <!-- Project Description -->
+        <section class="project-description">
+
+            <p>
+                This realistic graphite portrait focuses on the details
+                of the human face, capturing the subject's expression
+                through carefully observed features and precise shading.
+                Particular attention is given to the eyes, hair, and
+                facial hair.
+            </p>
+
+            <p>
+                Fine pencil strokes and variations of light and shadow
+                create depth and texture, bringing a sense of realism
+                to the portrait while emphasizing the intensity of
+                the subject's gaze.
+            </p>
+
+        </section>
+
+
+        <!-- Detail Images -->
+        <section class="project-details-images">
+
+            <div class="detail-image detail-left">
+                <img
+                    src="../images/hand-drwaing/male-portrait.png"
+                    alt="Close-up detail of the eyes and eyebrows"
+                >
+            </div>
+
+            <div class="detail-image detail-right">
+                <img
+                    src="../images/hand-drwaing/male-portrait.png"
+                    alt="Close-up detail of the beard and facial shading"
+                >
+            </div>
+
+        </section>
+
+
+        <!-- Project Information -->
+        <section class="project-information">
+
+            <div>
+                <h3>Category</h3>
+                <p>Hand-Drawn Art</p>
+            </div>
+
+            <div>
+                <h3>Year</h3>
+                <p>2020</p>
+            </div>
+
+            <div>
+                <h3>Medium</h3>
+                <p>Graphite Pencil</p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- LIGHTBOX -->
+
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+
+        <span class="close-lightbox">&times;</span>
+
+        <img id="lightbox-image" src="" alt="Artwork enlarged">
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function openLightbox(imageSrc) {
+            document.getElementById("lightbox-image").src = imageSrc;
+            document.getElementById("lightbox").classList.add("active");
+        }
+
+        function closeLightbox() {
+            document.getElementById("lightbox").classList.remove("active");
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Moments in Between | Hagar Abdellatif</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+</head>
+
+<body class="moments-project-page">
+
+    <!-- HEADER -->
+
+    <header>
+        <div class="logo">Hagar Abdellatif</div>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../portfolio.html">Portfolio</a>
+            <a href="../about.html">About</a>
+            <a href="../contact.html">Contact</a>
+        </nav>
+    </header>
+
+
+    <!-- PROJECT DETAILS -->
+
+    <main class="project-details">
+
+        <!-- Back to Portfolio -->
+        <a href="../portfolio.html" class="back-to-portfolio">
+            ← Back to Portfolio
+        </a>
+
+
+        <!-- PROJECT TITLE -->
+        <h1 class="project-title">Moments in Between</h1>
+
+
+        <!-- MAIN PROJECT GALLERY -->
+
+        <section class="project-gallery">
+
+            <div class="gallery-image">
+                <img
+                    src="../images/graphic design /image&text/coffee.jpg"
+                    alt="Little Moments coffee design"
+                    onclick="openLightbox(this.src)"
+                >
+            </div>
+
+            <div class="gallery-image">
+                <img
+                    src="../images/graphic design /image&text/oldhouse1.jpg"
+                    alt="Time Passes design featuring an old house"
+                    onclick="openLightbox(this.src)"
+                >
+            </div>
+
+            <div class="gallery-image">
+                <img
+                    src="../images/graphic design /image&text/rainbow.jpg"
+                    alt="Rainbow design with an inspirational phrase"
+                    onclick="openLightbox(this.src)"
+                >
+            </div>
+
+            <div class="gallery-image">
+                <img
+                    src="../images/graphic design /image&text/stopSign.jpg"
+                    alt="No Time To Pause design"
+                    onclick="openLightbox(this.src)"
+                >
+            </div>
+
+            <div class="gallery-image">
+                <img
+                    src="../images/graphic design /image&text/sunsite.jpg"
+                    alt="The Last Light sunset design"
+                    onclick="openLightbox(this.src)"
+                >
+            </div>
+
+            <div class="gallery-image">
+                <img
+                    src="../images/graphic design /image&text/train.jpg"
+                    alt="Passing Moments train design"
+                    onclick="openLightbox(this.src)"
+                >
+            </div>
+
+        </section>
+
+
+        <!-- PROJECT DESCRIPTION -->
+
+        <section class="project-description">
+
+            <p>
+                Moments in Between is a collection of six visual designs
+                inspired by everyday scenes and the emotions they can
+                hold. Each composition combines photography with
+                carefully placed typography to give an ordinary moment
+                a deeper meaning.
+            </p>
+
+            <p>
+                From quiet pauses and passing time to changing light
+                and familiar surroundings, the series explores how
+                small details can become meaningful moments. The
+                photographs, text, and visual treatments work together
+                to create a distinct mood in each design while keeping
+                a consistent overall direction.
+            </p>
+
+        </section>
+
+
+        <!-- SELECTED ARTWORK DETAILS -->
+
+        <section class="project-details-images">
+
+            <div class="detail-image detail-left">
+                <img
+                    src="../images/graphic design /image&text/train.jpg"
+                    alt="Close-up detail of the coffee glasses"
+                >
+            </div>
+
+            <div class="detail-image detail-right">
+                <img
+                    src="../images/graphic design /image&text/train.jpg"
+                    alt="Close-up detail of the Little Moments typography"
+                >
+            </div>
+
+        </section>
+
+
+        <!-- PROJECT INFORMATION -->
+
+        <section class="project-information">
+
+            <div>
+                <h3>Category</h3>
+                <p>Graphic Design</p>
+            </div>
+
+            <div>
+                <h3>Year</h3>
+                <p>2026</p>
+            </div>
+
+            <div>
+                <h3>Tools</h3>
+                <p>Adobe Photoshop</p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- LIGHTBOX -->
+
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+
+        <span class="close-lightbox">&times;</span>
+
+        <img id="lightbox-image" src="" alt="Artwork enlarged">
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function openLightbox(imageSrc) {
+            document.getElementById("lightbox-image").src = imageSrc;
+            document.getElementById("lightbox").classList.add("active");
+        }
+
+        function closeLightbox() {
+            document.getElementById("lightbox").classList.remove("active");
+        }
+
+    </script>
+
+</body>
+</html>

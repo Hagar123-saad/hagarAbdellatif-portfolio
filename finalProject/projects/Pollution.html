@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stop Pollution | Hagar Abdellatif</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="stop-pollution-page">
+
+    <!-- Header -->
+    <header class="top">
+
+        <a href="../index.html" class="logo">Hagar Abdellatif</a>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../index.html#portfolio">Portfolio</a>
+            <a href="../index.html#about">About</a>
+            <a href="../index.html#contact">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Project Content -->
+    <main class="project-details">
+
+        <!-- Back to Portfolio -->
+        <a href="../portfolio.html" class="back-to-portfolio">
+            ← Back to Portfolio
+        </a>
+
+
+        <!-- Project Title -->
+        <h1 class="project-title">Stop Pollution</h1>
+
+
+        <!-- Main Image -->
+        <div class="project-main-image">
+
+            <img
+                src="../images/graphic design /jellyfish_stopPollution.png"
+                alt="A conceptual jellyfish made from plastic waste representing marine pollution"
+                onclick="openLightbox(this.src)"
+            >
+
+        </div>
+
+
+        <!-- Project Description -->
+        <div class="project-description">
+
+            <p>
+                Stop Pollution is a conceptual visual composition that highlights
+                the harmful impact of plastic pollution on marine life. By transforming
+                discarded materials into the form of a jellyfish, the artwork draws
+                attention to how human waste becomes part of the underwater environment.
+            </p>
+
+            <p>
+                The contrast between the beauty of marine life and the presence of
+                plastic waste encourages viewers to reflect on environmental
+                responsibility and the importance of protecting our oceans.
+            </p>
+
+        </div>
+
+
+        <!-- Detail Images -->
+        <div class="project-details-images">
+
+            <div class="detail-image detail-left">
+
+                <img
+                    src="../images/graphic design /jellyfish_stopPollution.png"
+                    alt="Close-up detail of the plastic materials forming the jellyfish"
+                >
+
+            </div>
+
+            <div class="detail-image detail-right">
+
+                <img
+                    src="../images/graphic design /jellyfish_stopPollution.png"
+                    alt="Close-up detail of the jellyfish tentacles and recycled materials"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- Project Information -->
+        <section class="project-information">
+
+            <div>
+                <h3>Category :</h3>
+                <p>Graphic Design</p>
+            </div>
+
+            <div>
+                <h3>Year :</h3>
+                <p>2026</p>
+            </div>
+
+            <div>
+                <h3>Tools :</h3>
+                <p>Adobe Photoshop</p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+
+        <span class="close-lightbox">&times;</span>
+
+        <img
+            id="lightbox-image"
+            src=""
+            alt="Enlarged Stop Pollution artwork"
+        >
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        function openLightbox(imageSrc) {
+
+            document.getElementById("lightbox-image").src = imageSrc;
+
+            document.getElementById("lightbox").classList.add("active");
+
+        }
+
+        function closeLightbox() {
+
+            document.getElementById("lightbox").classList.remove("active");
+
+        }
+
+    </script>
+
+</body>
+</html>

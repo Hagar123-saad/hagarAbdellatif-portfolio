@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bullying | Hagar Abdellatif</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="bullying-page">
+
+    <!-- Header -->
+    <header class="top">
+        <h1 class="logo">Hagar Abdellatif</h1>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../portfolio.html">Portfolio</a>
+            <a href="../about.html">About</a>
+            <a href="../contact.html">Contact</a>
+        </nav>
+    </header>
+
+
+    <!-- Project Details -->
+    <main class="project-details">
+
+        <!-- Back to Portfolio -->
+        <a href="../portfolio.html" class="back-to-portfolio">
+            <span>←</span> Back to portfolio
+        </a>
+
+
+        <!-- Project Title -->
+        <h1 class="project-title">Bullying</h1>
+
+
+        <!-- Main Project Image -->
+        <div class="project-main-image">
+            <img
+                src="../images/graphic design /bullying.jpg"
+                alt="Bullying poster design"
+                id="mainProjectImage"
+            >
+        </div>
+
+
+        <!-- Project Description -->
+        <div class="project-description">
+
+            <p>
+                This poster explores the emotional impact of bullying
+                and the lasting effects that hurtful words can have
+                on an individual. Through the combination of Arabic
+                typography, a central human figure, and bold graphic
+                elements, the design visually represents how words
+                can create feelings of isolation and emotional pressure.
+            </p>
+
+            <p>
+                The contrast between the dark background, warm beige
+                typography, and red accents emphasizes the intensity
+                of the message. The composition highlights the idea
+                that words can leave lasting marks, even when they
+                are no longer spoken.
+            </p>
+
+        </div>
+
+
+        <!-- Detail Images -->
+        <div class="project-details-images">
+
+            <!-- First Detail -->
+            <div class="detail-image detail-left">
+                <img
+                    src="../images/graphic design /bullying.jpg"
+                    alt="Arabic typography and central figure detail"
+                >
+            </div>
+
+            <!-- Second Detail -->
+            <div class="detail-image detail-right">
+                <img
+                    src="../images/graphic design /bullying.jpg"
+                    alt="Poster typography and message detail"
+                >
+            </div>
+
+        </div>
+
+
+        <!-- Project Information -->
+        <div class="project-information">
+
+            <div>
+                <h3>Category :</h3>
+                <p>Graphic Design</p>
+            </div>
+
+            <div>
+                <h3>Year :</h3>
+                <p>2026</p>
+            </div>
+
+            <div>
+                <h3>Tools :</h3>
+                <p>Adobe Illustrator</p>
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="project-footer"></footer>
+
+
+    <!-- Image Lightbox -->
+    <div class="image-lightbox" id="imageLightbox">
+
+        <button class="close-lightbox" id="closeLightbox" aria-label="Close">
+            &times;
+        </button>
+
+        <img id="lightboxImage" alt="Enlarged bullying poster">
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        const mainImage = document.getElementById("mainProjectImage");
+        const lightbox = document.getElementById("imageLightbox");
+        const lightboxImage = document.getElementById("lightboxImage");
+        const closeButton = document.getElementById("closeLightbox");
+
+        // Open Image
+        mainImage.addEventListener("click", function () {
+
+            lightboxImage.src = mainImage.src;
+            lightboxImage.alt = mainImage.alt;
+
+            lightbox.classList.add("active");
+
+        });
+
+
+        // Close Button
+        closeButton.addEventListener("click", function () {
+
+            lightbox.classList.remove("active");
+
+        });
+
+
+        // Close When Clicking Outside Image
+        lightbox.addEventListener("click", function (event) {
+
+            if (event.target === lightbox) {
+                lightbox.classList.remove("active");
+            }
+
+        });
+
+
+        // Close With Escape Key
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+                lightbox.classList.remove("active");
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
