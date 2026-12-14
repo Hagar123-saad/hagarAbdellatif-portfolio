@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapunzel | Hagar Abdellatif</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <!-- Playfair Display Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+</head>
+
+<body class="rapunzel-page">
+
+    <!-- Header -->
+    <header class="top">
+
+        <a href="../index.html" class="logo">Hagar Abdellatif</a>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../index.html#portfolio">Portfolio</a>
+            <a href="../index.html#about">About</a>
+            <a href="../index.html#contact">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Project Content -->
+    <main class="project-details">
+
+        <!-- Back to Portfolio -->
+        <a href="../portfolio.html" class="back-to-portfolio">
+            ← Back to Portfolio
+        </a>
+
+
+        <!-- Project Title -->
+        <h1 class="project-title">Rapunzel</h1>
+
+
+        <!-- Main Image -->
+        <div class="project-main-image">
+
+            <img
+                src="../images/hand-drwaing/rapunzel.png"
+                alt="Rapunzel looking out from a castle window toward a distant castle"
+                onclick="openLightbox(this.src)"
+            >
+
+        </div>
+
+
+        <!-- Project Description -->
+        <div class="project-description">
+
+            <p>
+                Inspired by the fairy tale of Rapunzel, this artwork captures
+                a quiet moment of wonder as she looks beyond the castle window
+                toward a distant world. Her long golden hair and the colorful
+                sunset create a warm, storybook atmosphere.
+            </p>
+
+            <p>
+                Through expressive brushstrokes, rich colors, and detailed
+                architectural elements, the illustration explores themes of
+                imagination, curiosity, and the desire for freedom.
+            </p>
+
+        </div>
+
+
+        <!-- Detail Images -->
+        <div class="project-details-images">
+
+            <div class="detail-image detail-left">
+
+                <img
+                    src="../images/hand-drwaing/rapunzel.png"
+                    alt="Close-up detail of Rapunzel's golden hair and flowers"
+                >
+
+            </div>
+
+            <div class="detail-image detail-right">
+
+                <img
+                    src="../images/hand-drwaing/rapunzel.png"
+                    alt="Close-up detail of the castle and colorful sunset"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- Project Information -->
+        <section class="project-information">
+
+            <div>
+                <h3>Category :</h3>
+                <p>Hand-Drawn Art</p>
+            </div>
+
+            <div>
+                <h3>Year</h3>
+                <p>2026</p>
+            </div>
+
+            <div>
+                <h3>Style :</h3>
+                <p>Storybook Illustration</p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+
+        <span class="close-lightbox">&times;</span>
+
+        <img
+            id="lightbox-image"
+            src=""
+            alt="Enlarged Rapunzel artwork"
+        >
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        function openLightbox(imageSrc) {
+
+            document.getElementById("lightbox-image").src = imageSrc;
+
+            document.getElementById("lightbox").classList.add("active");
+
+        }
+
+        function closeLightbox() {
+
+            document.getElementById("lightbox").classList.remove("active");
+
+        }
+
+    </script>
+
+</body>
+</html>

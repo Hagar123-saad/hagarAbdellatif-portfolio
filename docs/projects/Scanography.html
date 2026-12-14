@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Scanned Impressions | Hagar Abdellatif</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+</head>
+
+<body class="scanned-impressions-page">
+
+    <!-- HEADER -->
+
+    <header>
+        <div class="logo">Hagar Abdellatif</div>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../portfolio.html">Portfolio</a>
+            <a href="../about.html">About</a>
+            <a href="../contact.html">Contact</a>
+        </nav>
+    </header>
+
+
+    <!-- PROJECT DETAILS -->
+
+    <main class="project-details">
+
+        <!-- Back to Portfolio -->
+        <a href="../portfolio.html" class="back-to-portfolio">
+            ← Back to Portfolio
+        </a>
+
+
+        <!-- PROJECT TITLE -->
+        <h1 class="project-title">Scanned Impressions</h1>
+
+
+        <!-- MAIN PROJECT GALLERY -->
+
+        <section class="project-gallery">
+
+            <div class="gallery-image">
+                <img
+                    src="../images/graphic design /scan/scan1.jpg"
+                    alt="Floral composition with layered translucent fabric"
+                    onclick="openLightbox(this.src)"
+                >
+            </div>
+
+            <div class="gallery-image">
+                <img
+                    src="../images/graphic design /scan/ scan2.jpg"
+                    alt="Yellow flower composition surrounded by translucent fabric"
+                    onclick="openLightbox(this.src)"
+                >
+            </div>
+
+            <div class="gallery-image">
+                <img
+                    src="../images/graphic design /scan/ scan3.jpg"
+                    alt="Med Couture composition with a turquoise central form"
+                    onclick="openLightbox(this.src)"
+                >
+            </div>
+
+            <div class="gallery-image">
+                <img
+                    src="../images/graphic design /scan/ scan4.jpg"
+                    alt="Colorful tree and birds composition"
+                    onclick="openLightbox(this.src)"
+                >
+            </div>
+
+            <div class="gallery-image">
+                <img
+                    src="../images/graphic design /scan/  scan5.jpg"
+                    alt="Jewelry composition with flowing translucent fabric"
+                    onclick="openLightbox(this.src)"
+                >
+            </div>
+
+            <div class="gallery-image">
+                <img
+                    src="../images/graphic design /scan/  scan6.jpg"
+                    alt="Yellow flowers and pearl necklace composition"
+                    onclick="openLightbox(this.src)"
+                >
+            </div>
+
+        </section>
+
+
+        <!-- PROJECT DESCRIPTION -->
+
+        <section class="project-description">
+
+            <p>
+                Scanned Impressions is a collection of six experimental
+                visual compositions created using scanned materials
+                and digital image manipulation. The project explores
+                the relationship between texture, color, transparency,
+                and layered imagery.
+            </p>
+
+            <p>
+                By combining scanned elements with creative editing
+                techniques in Adobe Photoshop, ordinary materials
+                are transformed into imaginative compositions.
+                Each artwork experiments with visual depth and
+                overlapping forms to create a distinct atmosphere.
+            </p>
+
+        </section>
+
+
+        <!-- SELECTED ARTWORK DETAILS -->
+
+        <section class="project-details-images">
+
+            <div class="detail-image detail-left">
+                <img
+                    src="../images/graphic design /scan/scan1.jpg"
+                    alt="Close-up detail of colorful flower textures"
+                >
+            </div>
+
+            <div class="detail-image detail-right">
+                <img
+                    src="../images/graphic design /scan/scan1.jpg"
+                    alt="Close-up detail of overlapping translucent fabric"
+                >
+            </div>
+
+        </section>
+
+
+        <!-- PROJECT INFORMATION -->
+
+        <section class="project-information">
+
+            <div>
+                <h3>Category</h3>
+                <p>Graphic Design</p>
+            </div>
+
+            <div>
+                <h3>Year</h3>
+                <p>2026</p>
+            </div>
+
+            <div>
+                <h3>Tools</h3>
+                <p>Scanner & Adobe Photoshop</p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- LIGHTBOX -->
+
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+
+        <span class="close-lightbox">&times;</span>
+
+        <img id="lightbox-image" src="" alt="Artwork enlarged">
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function openLightbox(imageSrc) {
+            document.getElementById("lightbox-image").src = imageSrc;
+            document.getElementById("lightbox").classList.add("active");
+        }
+
+        function closeLightbox() {
+            document.getElementById("lightbox").classList.remove("active");
+        }
+
+    </script>
+
+</body>
+</html>

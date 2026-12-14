@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Event Poster | Hagar Abdellatif</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="top">
+
+        <a href="../index.html" class="logo">
+            Hagar Abdellatif
+        </a>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../portfolio.html">Portfolio</a>
+            <a href="../about.html">About</a>
+            <a href="../contact.html">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Project Details -->
+    <main class="project-details">
+
+        <!-- Back to Portfolio -->
+        <a href="../portfolio.html#graphic-design" class="back-portfolio">
+            ← Back to Portfolio
+        </a>
+
+
+        <!-- Project Title -->
+        <h1 class="project-title">
+            Event Poster
+        </h1>
+
+
+        <!-- Main Project Image -->
+        <div class="project-main-image">
+
+            <img
+                class="zoomable-image"
+                src="../images/graphic design /eventPoster.png"
+                alt="Event Poster Design">
+
+        </div>
+
+
+        <!-- Project Description -->
+        <section class="project-description">
+
+            <h2>About the Project</h2>
+
+            <p>
+                This event poster was designed to promote a live entertainment
+                event through a visually engaging composition. The design
+                combines imagery, typography, and lighting to create an
+                inviting atmosphere and capture the excitement of the occasion.
+                The visual elements work together to attract attention,
+                communicate the event's mood, and encourage audience interest.
+            </p>
+
+        </section>
+
+
+        <!-- Project Detail Images -->
+        <section class="project-details-images">
+
+            <div class="detail-image">
+
+                <img
+                    src="../images/graphic design /eventPoster.png"
+                    alt="Event Poster Detail - Left Area">
+
+            </div>
+
+
+            <div class="detail-image">
+
+                <img
+                    src="../images/graphic design /eventPoster.png"
+                    alt="Event Poster Detail - Right Area">
+
+            </div>
+
+        </section>
+
+
+        <!-- Project Information -->
+        <section class="project-information">
+
+            <div>
+                <h3>Category</h3>
+                <p>Graphic Design</p>
+            </div>
+
+
+            <div>
+                <h3>Year</h3>
+                <p>2026</p>
+            </div>
+
+
+            <div>
+                <h3>Tools</h3>
+                <p>Adobe Illustrator</p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Image Lightbox -->
+    <div class="image-lightbox" id="imageLightbox">
+
+        <span class="close-lightbox">&times;</span>
+
+        <img id="lightboxImage" alt="Enlarged image">
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        // Select the main image only
+        const zoomableImage = document.querySelector(".zoomable-image");
+
+        const lightbox = document.getElementById("imageLightbox");
+
+        const lightboxImage = document.getElementById("lightboxImage");
+
+        const closeButton = document.querySelector(".close-lightbox");
+
+
+        // Open Lightbox
+        zoomableImage.addEventListener("click", function() {
+
+            lightboxImage.src = zoomableImage.src;
+
+            lightboxImage.alt = zoomableImage.alt;
+
+            lightbox.classList.add("active");
+
+        });
+
+
+        // Close Using X
+        closeButton.addEventListener("click", function() {
+
+            lightbox.classList.remove("active");
+
+        });
+
+
+        // Close When Clicking Outside Image
+        lightbox.addEventListener("click", function(event) {
+
+            if (event.target === lightbox) {
+
+                lightbox.classList.remove("active");
+
+            }
+
+        });
+
+
+        // Close Using Escape Key
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+
+                lightbox.classList.remove("active");
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

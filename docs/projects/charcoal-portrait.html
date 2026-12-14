@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charcoal Portrait | Hagar Abdellatif</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="charcoal-portrait-page">
+
+    <!-- Header -->
+    <header class="top">
+
+        <a href="../index.html" class="logo">Hagar Abdellatif</a>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../index.html#portfolio">Portfolio</a>
+            <a href="../index.html#about">About</a>
+            <a href="../index.html#contact">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Project Content -->
+    <main class="project-details">
+
+        <!-- Back to Portfolio -->
+        <a href="../portfolio.html" class="back-to-portfolio">
+            ← Back to Portfolio
+        </a>
+
+
+        <!-- Project Title -->
+        <h1 class="project-title">Charcoal Portrait</h1>
+
+
+        <!-- Main Image -->
+        <div class="project-main-image">
+
+            <img
+                src="../images/hand-drwaing/charcoal-portrait.png"
+                alt="Realistic charcoal portrait drawing by Hagar Abdellatif"
+                onclick="openLightbox(this.src)"
+            >
+
+        </div>
+
+
+        <!-- Project Description -->
+        <div class="project-description">
+
+            <p>
+                This realistic charcoal portrait explores facial expression
+                through detailed shading and tonal contrast. The closed eyes
+                and tense facial features capture a moment of emotion,
+                creating a strong connection between expression and technique.
+            </p>
+
+            <p>
+                Through textured strokes and gradual transitions between
+                light and shadow, the drawing creates depth and dimension
+                while emphasizing the natural details of the human face.
+            </p>
+
+        </div>
+
+
+        <!-- Detail Images -->
+        <div class="project-details-images">
+
+            <div class="detail-image detail-left">
+
+                <img
+                    src="../images/hand-drwaing/charcoal-portrait.png"
+                    alt="Close-up detail of the eyes and facial expression"
+                >
+
+            </div>
+
+            <div class="detail-image detail-right">
+
+                <img
+                    src="../images/hand-drwaing/charcoal-portrait.png"
+                    alt="Close-up detail of charcoal shading and texture"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- Project Information -->
+        <section class="project-information">
+
+            <div>
+                <h3>Category :</h3>
+                <p>Hand-Drawn Art</p>
+            </div>
+
+            <div>
+                <h3>Year :</h3>
+                <p>2020</p>
+            </div>
+
+            <div>
+                <h3>Medium :</h3>
+                <p>Charcoal</p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+
+        <span class="close-lightbox">&times;</span>
+
+        <img
+            id="lightbox-image"
+            src=""
+            alt="Enlarged charcoal portrait artwork"
+        >
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        function openLightbox(imageSrc) {
+
+            document.getElementById("lightbox-image").src = imageSrc;
+
+            document.getElementById("lightbox").classList.add("active");
+
+        }
+
+        function closeLightbox() {
+
+            document.getElementById("lightbox").classList.remove("active");
+
+        }
+
+    </script>
+
+</body>
+</html>

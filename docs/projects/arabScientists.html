@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pioneers of Arabic Linguistics | Hagar Abdellatif</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+</head>
+
+<body class="arabic-linguistics-page">
+
+    <!-- HEADER -->
+
+    <header>
+        <div class="logo">Hagar Abdellatif</div>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../portfolio.html">Portfolio</a>
+            <a href="../about.html">About</a>
+            <a href="../contact.html">Contact</a>
+        </nav>
+    </header>
+
+
+    <!-- PROJECT DETAILS -->
+
+    <main class="project-details">
+
+        <!-- Back to Portfolio -->
+        <a href="../portfolio.html" class="back-to-portfolio">
+            ← Back to Portfolio
+        </a>
+
+
+        <!-- PROJECT TITLE -->
+        <h1 class="project-title">Pioneers of Arabic Linguistics</h1>
+
+
+        <!-- MAIN PROJECT GALLERY -->
+
+        <section class="project-gallery">
+
+            <div class="gallery-image">
+                <img
+                    src="../images/graphic design /Arabic scientist/Al-dually.jpg"
+                    alt="Educational poster about Abu Al-Aswad Al-Du'ali"
+                    onclick="openLightbox(this.src)"
+                >
+            </div>
+
+            <div class="gallery-image">
+                <img
+                    src="../images/graphic design /Arabic scientist/Al-frahidy.jpg"
+                    alt="Educational poster about Al-Khalil Ibn Ahmad Al-Farahidi"
+                    onclick="openLightbox(this.src)"
+                >
+            </div>
+
+            <div class="gallery-image">
+                <img
+                    src="../images/graphic design /Arabic scientist/ibnJinni.jpg"
+                    alt="Educational poster about Ibn Jinni"
+                    onclick="openLightbox(this.src)"
+                >
+            </div>
+
+            <div class="gallery-image">
+                <img
+                    src="../images/graphic design /Arabic scientist/sibawaih.jpg"
+                    alt="Educational poster about Sibawayh"
+                    onclick="openLightbox(this.src)"
+                >
+            </div>
+
+        </section>
+
+
+        <!-- PROJECT DESCRIPTION -->
+
+        <section class="project-description">
+
+            <p>
+                Pioneers of Arabic Linguistics is a series of educational
+                poster designs highlighting four influential figures
+                in the history of the Arabic language. Each poster
+                introduces a scholar through a combination of visual
+                storytelling, Arabic and English typography, and
+                informative text.
+            </p>
+
+            <p>
+                The series brings together a consistent visual identity
+                through warm neutral colors, classical references,
+                and illustrated figures, while giving each scholar
+                an individual composition.
+            </p>
+
+        </section>
+
+
+        <!-- SELECTED ARTWORK DETAILS -->
+
+        <section class="project-details-images">
+
+            <div class="detail-image detail-left">
+                <img
+                    src="../images/graphic design /Arabic scientist/Al-dually.jpg"
+                    alt="Close-up detail of the illustrated scholar"
+                >
+            </div>
+
+            <div class="detail-image detail-right">
+                <img
+                    src="../images/graphic design /Arabic scientist/Al-dually.jpg"
+                    alt="Close-up detail of the Arabic typography and text"
+                >
+            </div>
+
+        </section>
+
+
+        <!-- PROJECT INFORMATION -->
+
+        <section class="project-information">
+
+            <div>
+                <h3>Category</h3>
+                <p>Graphic Design</p>
+            </div>
+
+            <div>
+                <h3>Year</h3>
+                <p>2026</p>
+            </div>
+
+            <div>
+                <h3>Tools</h3>
+                <p>Adobe Photoshop</p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- LIGHTBOX -->
+
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+
+        <span class="close-lightbox">&times;</span>
+
+        <img id="lightbox-image" src="" alt="Artwork enlarged">
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function openLightbox(imageSrc) {
+            document.getElementById("lightbox-image").src = imageSrc;
+            document.getElementById("lightbox").classList.add("active");
+        }
+
+        function closeLightbox() {
+            document.getElementById("lightbox").classList.remove("active");
+        }
+
+    </script>
+
+</body>
+</html>

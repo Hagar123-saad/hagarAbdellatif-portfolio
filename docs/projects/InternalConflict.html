@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Internal Conflict | Hagar Abdellatif</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="internal-conflict-page">
+
+    <!-- Header -->
+    <header class="top">
+        <h1 class="logo">Hagar Abdellatif</h1>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../portfolio.html">Portfolio</a>
+            <a href="../about.html">About</a>
+            <a href="../contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Project Details -->
+    <main class="project-details">
+
+        <!-- Back to Portfolio -->
+        <a href="../portfolio.html" class="back-to-portfolio">
+                 ← Back to portfolio
+        </a>
+
+        <!-- Project Title -->
+        <h1 class="project-title">Internal Conflict</h1>
+
+        <!-- Main Project Image -->
+        <div class="project-main-image">
+            <img
+                src="../images/graphic design /InternalConflict.jpeg"
+                alt="Internal Conflict Artwork"
+                id="mainProjectImage"
+            >
+        </div>
+
+        <!-- Project Description -->
+        <div class="project-description">
+
+            <p>
+                This digital artwork explores the complexity of internal
+                conflict through the contrast of two opposing emotional
+                expressions. The composition combines overlapping portraits
+                to represent the struggle between different thoughts,
+                emotions, and states of mind.
+            </p>
+
+            <p>
+                Through the use of black-and-white tones, layered imagery,
+                and atmospheric textures, the artwork creates a dramatic
+                visual representation of the tension between inner
+                emotions and outward expressions.
+            </p>
+
+        </div>
+
+        <!-- Detail Images -->
+        <div class="project-details-images">
+
+            <div class="detail-image detail-left">
+                <img
+                    src="../images/graphic design /InternalConflict.jpeg"
+                    alt="Internal Conflict upper detail"
+                >
+            </div>
+
+            <div class="detail-image detail-right">
+                <img
+                    src="../images/graphic design /InternalConflict.jpeg"
+                    alt="Internal Conflict lower detail"
+                >
+            </div>
+
+        </div>
+
+        <!-- Project Information -->
+        <div class="project-information">
+
+            <div>
+                <h3>Category :</h3>
+                <p>Graphic Design</p>
+            </div>
+
+            <div>
+                <h3>Year :</h3>
+                <p>2026</p>
+            </div>
+
+            <div>
+                <h3>Tools :</h3>
+                <p>Photoshop</p>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="project-footer"></footer>
+
+    <!-- Image Lightbox -->
+    <div class="image-lightbox" id="imageLightbox">
+
+        <button class="close-lightbox" id="closeLightbox" aria-label="Close">
+            &times;
+        </button>
+
+        <img id="lightboxImage" alt="Enlarged project artwork">
+
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+
+        const mainImage = document.getElementById("mainProjectImage");
+        const lightbox = document.getElementById("imageLightbox");
+        const lightboxImage = document.getElementById("lightboxImage");
+        const closeButton = document.getElementById("closeLightbox");
+
+        // Open Image
+        mainImage.addEventListener("click", function () {
+
+            lightboxImage.src = mainImage.src;
+            lightboxImage.alt = mainImage.alt;
+
+            lightbox.classList.add("active");
+
+        });
+
+        // Close Button
+        closeButton.addEventListener("click", function () {
+
+            lightbox.classList.remove("active");
+
+        });
+
+        // Close When Clicking Outside Image
+        lightbox.addEventListener("click", function (event) {
+
+            if (event.target === lightbox) {
+                lightbox.classList.remove("active");
+            }
+
+        });
+
+        // Close With Escape Key
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+                lightbox.classList.remove("active");
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

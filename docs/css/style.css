@@ -1,0 +1,8414 @@
+
+@font-face {
+    font-family: 'Aboli';
+    src: url('../fonts/Aboli.otf');
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* General Settings */
+html {
+    scroll-behavior: auto;
+}
+
+body {
+    background-color: #49483D;
+    color: #F1EDE4;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* Header */
+.top {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 60px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+}
+
+/* Logo */
+.logo {
+    color: #F1EDE4;
+    text-decoration: none;
+    font-size: 40px;
+    font-family: 'Aboli', sans-serif;
+    transition: color 0.4s ease;
+}
+
+/* Navigation */
+.top nav {
+    display: flex;
+    gap: 25px;
+    position: relative;
+}
+
+.top nav a {
+    color: #F1EDE4;
+    text-decoration: none;
+    font-size: 18px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.4s ease;
+}
+
+.top nav a:hover {
+    color: #C9C5BA;
+    border-bottom-color: transparent;
+}
+
+.top nav a.active {
+    border-bottom-color: transparent;
+}
+
+/* Moving Underline */
+.top nav::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: var(--underline-width, 0px);
+    height: 2px;
+    background-color: #F1EDE4;
+    transform: translateX(var(--underline-left, 0px));
+    transition:
+        transform 0.9s ease,
+        width 0.9s ease,
+        background-color 0s ease;
+    pointer-events: none;
+}
+
+/* Header About Mode */
+.top.about-mode .logo {
+    color: #39382F;
+}
+
+.top.about-mode nav a {
+    color: #39382F;
+}
+
+.top.about-mode nav a:hover {
+    color: #85836D;
+    border-bottom-color: transparent;
+}
+
+.top.about-mode nav a.active {
+    border-bottom-color: transparent;
+}
+
+.top.about-mode nav::after {
+    background-color: #39382F;
+}
+
+/* Main Experience */
+.experience {
+    height: 200vh;
+    position: relative;
+}
+
+/* Sticky Scene */
+.scene {
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    position: sticky;
+    top: 0;
+    overflow: hidden;
+    background-color: #49483D;
+}
+
+/* Visual Scene */
+.visual-scene {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+/* Background Circles */
+.circle-bg {
+    border-radius: 50%;
+    position: absolute;
+    top: var(--reveal-center-y, 55%);
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: var(--circles-opacity, 1);
+    display: block;
+}
+
+.circle-one {
+    width: calc(var(--reveal-radius, 23rem) * 2 + 5rem);
+    height: calc(var(--reveal-radius, 23rem) * 2 + 5rem);
+    background-color: #555447;
+    z-index: 0;
+}
+
+.circle-two {
+    width: calc(var(--reveal-radius, 23rem) * 2 + 3rem);
+    height: calc(var(--reveal-radius, 23rem) * 2 + 3rem);
+    background-color: #625F50;
+    z-index: 0;
+}
+
+.circle-three {
+    width: calc(var(--reveal-radius, 23rem) * 2 + 1rem);
+    height: calc(var(--reveal-radius, 23rem) * 2 + 1rem);
+    background-color: #777261;
+    z-index: 0;
+}
+
+/* GIF Lens */
+.lens {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    z-index: 1;
+    background-color: transparent;
+    clip-path: circle(
+        var(--reveal-radius, 23rem)
+        at 50% var(--reveal-center-y, 55%)
+    );
+}
+
+/* GIF Image */
+.lens img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* Home Content */
+.home-content {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    opacity: var(--home-opacity, 1);
+    pointer-events: none;
+}
+
+/* Home Heading */
+.home-content h1 {
+    position: absolute;
+    top: calc(
+        var(--reveal-center-y, 55%) -
+        var(--reveal-radius, 23rem) -
+        0.5rem
+    );
+    left: clamp(4%, calc(50% - var(--reveal-radius, 23rem) - 1rem), 12%);
+    transform: translateX(0);
+    font-size: clamp(3.5rem, 8vw, 9rem);
+    font-family: 'Aboli', sans-serif;
+    font-weight: 400;
+    white-space: nowrap;
+    z-index: 3;
+}
+
+.home-content h2 {
+    position: absolute;
+    top: calc(
+        var(--reveal-center-y, 55%) +
+        var(--reveal-radius, 23rem) - 1.4em
+    );
+    right: clamp(3%, calc(50% - var(--reveal-radius, 23rem) - 14rem), 18%);
+    font-size: clamp(3.5rem, 8vw, 8rem);
+    font-family: 'Aboli', sans-serif;
+    font-weight: 400;
+    white-space: nowrap;
+    z-index: 3;
+}
+
+/* Scroll Down */
+.scroll-down {
+    position: absolute;
+    left: 7%;
+    top: 75%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+/* Scroll Circle */
+.scroll-circle {
+    width: 11rem;
+    height: 11rem;
+    border: 1px solid #85836D;
+    border-radius: 50%;
+    position: relative;
+}
+
+/* Scroll Text */
+.scroll-circle span {
+    position: absolute;
+    top: -2.5rem;
+    left: 50%;
+    transform: translateX(-50%) rotate(180deg);
+    writing-mode: vertical-rl;
+    font-size: 22px;
+    letter-spacing: 2px;
+    background-color: #49483D;
+    padding: 5px 0;
+    white-space: nowrap;
+}
+
+/* Scroll Arrow */
+.scroll-down .arrow {
+    position: absolute;
+    bottom: -2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 40px;
+    background-color: #49483D;
+    padding: 0 5px;
+}
+
+/* About Content */
+.about-content {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    padding: 190px 6% 50px;
+    color: #39382F;
+    opacity: var(--about-opacity, 0);
+    transform: translateY(var(--about-y, 35px));
+    pointer-events: none;
+}
+
+/* About Heading */
+.about-content h1 {
+    font-family: 'Aboli', sans-serif;
+    font-size: clamp(4rem, 9vw, 9rem);
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 35px;
+}
+
+/* About Text */
+.about-text {
+    width: 45%;
+    max-width: 570px;
+}
+
+.about-text p {
+    font-size: clamp(15px, 1.4vw, 21px);
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.6;
+    letter-spacing: 0.2px;
+    margin-bottom: 28px;
+    color: #39382F;
+}
+
+/* Explore Work Circle */
+.explore-work {
+    position: absolute;
+    top: 23%;
+    right: 9%;
+    width: 175px;
+    height: 175px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    color: #39382F;
+    text-decoration: none;
+    white-space: nowrap;
+    pointer-events: auto;
+    isolation: isolate;
+    background-color: transparent;
+    transition: background-color 0.3s ease;
+}
+
+/* Explore Circle Border */
+.explore-work::before,
+.explore-work::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid #85836D;
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+    transition: border-color 0.3s ease;
+}
+
+.explore-work::before {
+    clip-path: inset(0 0 55% 0);
+}
+
+.explore-work::after {
+    clip-path: inset(55% 0 0 0);
+}
+
+/* Explore Label */
+.explore-label {
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+    transition: color 0.3s ease;
+}
+
+/* Explore Arrow */
+.explore-arrow {
+    font-size: 29px;
+    font-weight: 400;
+    line-height: 1;
+    color: #39382F;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* Explore Hover */
+.explore-work:hover {
+    background-color: rgba(73, 72, 61, 0.15);
+}
+
+.explore-work:hover::before,
+.explore-work:hover::after {
+    border-color: #49483D;
+}
+
+.explore-work:hover .explore-arrow {
+    transform: translateX(5px);
+    color: #49483D;
+}
+
+.explore-work:hover .explore-label {
+    color: #49483D;
+}
+
+/* Tablet Screens */
+@media screen and (max-width: 1024px) {
+
+    .top {
+        padding: 25px 35px;
+    }
+
+    .logo {
+        font-size: 32px;
+    }
+
+    .top nav {
+        gap: 18px;
+    }
+
+    .top nav a {
+        font-size: 16px;
+    }
+
+    .scroll-down {
+        left: 3%;
+    }
+
+    .about-content {
+        padding-top: 170px;
+    }
+
+    .about-content h1 {
+        font-size: 7rem;
+    }
+
+    .about-text {
+        width: 55%;
+    }
+
+    .explore-work {
+        width: 140px;
+        height: 140px;
+        right: 5%;
+    }
+
+    .explore-label {
+        font-size: 17px;
+    }
+
+    .explore-arrow {
+        font-size: 25px;
+    }
+}
+
+/* Mobile Screens */
+@media screen and (max-width: 768px) {
+
+    .top {
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+        padding: 12px 10px;
+    }
+
+    .logo {
+        font-size: 30px;
+    }
+
+    .top nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .top nav a {
+        font-size: 14px;
+        padding-bottom: 5px;
+    }
+
+    .top nav::after {
+        bottom: 0;
+    }
+
+    .scroll-down {
+        left: 3%;
+        top: 72%;
+    }
+
+    .scroll-circle {
+        width: 5rem;
+        height: 5rem;
+    }
+
+    .scroll-circle span {
+        font-size: 9px;
+        top: -1.5rem;
+        letter-spacing: 1px;
+    }
+
+    .scroll-down .arrow {
+        font-size: 24px;
+        bottom: -1.5rem;
+    }
+
+    .about-content {
+        padding: 125px 7% 20px;
+    }
+
+    .about-content h1 {
+        font-size: clamp(3rem, 10vw, 4rem);
+        margin-bottom: 18px;
+    }
+
+    .about-text {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .about-text p {
+        font-size: 14px;
+        line-height: 1.45;
+        margin-bottom: 14px;
+    }
+
+    .explore-work {
+        position: relative;
+        top: auto;
+        right: auto;
+        margin-top: 5px;
+        width: 90px;
+        height: 90px;
+    }
+
+    .explore-label {
+        font-size: 12px;
+    }
+
+    .explore-arrow {
+        font-size: 20px;
+    }
+}
+
+/* Very Small Screens */
+@media screen and (max-width: 480px) {
+
+    .top {
+        gap: 10px;
+        padding: 10px 8px;
+    }
+
+    .logo {
+        font-size: 27px;
+    }
+
+    .top nav {
+        gap: 10px;
+    }
+
+    .top nav a {
+        font-size: 13px;
+    }
+
+    .scroll-down {
+        left: 3%;
+        top: 72%;
+    }
+
+    .scroll-circle {
+        width: 4.5rem;
+        height: 4.5rem;
+    }
+
+    .scroll-circle span {
+        font-size: 8px;
+    }
+
+    .scroll-down .arrow {
+        font-size: 22px;
+    }
+
+    .about-content {
+        padding: 118px 7% 15px;
+    }
+
+    .about-content h1 {
+        font-size: 3rem;
+        margin-bottom: 15px;
+    }
+
+    .about-text p {
+        font-size: 12px;
+        line-height: 1.4;
+        margin-bottom: 12px;
+    }
+
+    .explore-work {
+        width: 78px;
+        height: 78px;
+        margin-top: 4px;
+        
+    }
+
+    .explore-label {
+        font-size: 11px;
+    }
+
+    .explore-arrow {
+        font-size: 18px;
+    }
+}
+
+/* =================================
+   CONTACT PAGE
+================================= */
+
+.contact-section {
+    min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(35px, 7vw, 110px);
+    padding: 155px 8% 65px;
+    background-image:
+        linear-gradient(
+            rgba(241, 237, 228, 0.34),
+            rgba(241, 237, 228, 0.34)
+        ),
+        url('../images/gif/home-animation.gif');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    color: #49483D;
+}
+
+/* Contact Header Colors: Standalone Contact Page Only */
+body:has(.contact-section:not(.contact-overlay)) .top .logo,
+body:has(.contact-section:not(.contact-overlay)) .top nav a {
+    color: #49483D;
+}
+
+body:has(.contact-section:not(.contact-overlay)) .top nav a:hover {
+    color: #85836D;
+}
+
+body:has(.contact-section:not(.contact-overlay)) .top nav::after {
+    background-color: #49483D;
+}
+
+/* Contact Mode Inside Home */
+.top.contact-mode .logo,
+.top.contact-mode nav a {
+    color: #49483D;
+}
+
+.top.contact-mode nav::after {
+    background-color: #49483D;
+}
+
+/* Contact Introduction */
+.contact-intro {
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+    z-index: 1;
+}
+
+.contact-label {
+    font-size: clamp(13px, 1.2vw, 17px);
+    font-style: italic;
+    letter-spacing: 2px;
+    color: #68664F;
+    margin-bottom: 24px;
+}
+
+.contact-intro h1 {
+    font-family: 'Aboli', sans-serif;
+    font-size: clamp(4rem, 7.5vw, 7.5rem);
+    font-weight: 400;
+    line-height: 0.95;
+    color: #49483D;
+    margin-bottom: 28px;
+}
+
+.contact-intro h2 {
+    max-width: 390px;
+    font-family: 'Aboli', sans-serif;
+    font-size: clamp(1.6rem, 2.5vw, 2.5rem);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.25;
+    color: #5B5948;
+}
+
+/* Contact Form */
+.contact-form {
+    width: 100%;
+    max-width: 570px;
+    justify-self: end;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+    padding: clamp(25px, 3.5vw, 45px);
+    background-color: rgba(241, 237, 228, 0.78);
+    border: 1px solid rgba(73, 72, 61, 0.16);
+    border-radius: 14px;
+    backdrop-filter: blur(5px);
+}
+
+/* Form Groups */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    font-size: 16px;
+    font-weight: 500;
+    color: #49483D;
+    text-align: left;
+}
+
+/* Input Fields */
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    border: 1px solid rgba(73, 72, 61, 0.22);
+    outline: none;
+    padding: 14px 16px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    color: #49483D;
+    background-color: rgba(255, 255, 255, 0.62);
+    border-radius: 8px;
+    transition:
+        border-color 0.3s ease,
+        background-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.form-group input {
+    min-height: 52px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #85836D;
+    background-color: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 0 0 3px rgba(133, 131, 109, 0.12);
+}
+
+/* Message Field */
+.form-group textarea {
+    min-height: 145px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+/* Contact Page Responsive */
+@media screen and (max-width: 1024px) {
+
+    .contact-section {
+        padding: 145px 6% 55px;
+        gap: 5%;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        background-position: center center;
+    }
+
+    .contact-intro h1 {
+        font-size: clamp(3.8rem, 7vw, 6rem);
+    }
+
+    .contact-form {
+        padding: 28px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+
+    .contact-section {
+        min-height: 100vh;
+        grid-template-columns: 1fr;
+        align-content: start;
+        gap: 28px;
+        padding: 145px 7% 45px;
+        background-position: center center;
+    }
+
+    .contact-intro {
+        max-width: 100%;
+    }
+
+    .contact-label {
+        margin-bottom: 14px;
+    }
+
+    .contact-intro h1 {
+        font-size: clamp(3.6rem, 11vw, 5.5rem);
+        margin-bottom: 13px;
+    }
+
+    .contact-intro h2 {
+        max-width: 420px;
+        font-size: clamp(1.4rem, 4vw, 1.8rem);
+    }
+
+    .contact-form {
+        justify-self: stretch;
+        max-width: 100%;
+        padding: 25px;
+        gap: 19px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .contact-section {
+        padding: 135px 6% 35px;
+        gap: 22px;
+        background-position: center center;
+    }
+
+    .contact-label {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .contact-intro h1 {
+        font-size: 3.5rem;
+    }
+
+    .contact-intro h2 {
+        font-size: 1.35rem;
+        line-height: 1.35;
+    }
+
+    .contact-form {
+        padding: 20px;
+        gap: 17px;
+        border-radius: 10px;
+    }
+
+    .form-group label {
+        font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    .form-group input {
+        min-height: 46px;
+    }
+
+    .form-group textarea {
+        min-height: 115px;
+    }
+}
+
+/* =================================
+   ABOUT PAGE
+================================= */
+
+.about-page {
+    min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
+    padding: 190px 6% 50px;
+    position: relative;
+    overflow: hidden;
+    background-image: url('../images/gif/home-animation.gif');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #39382F;
+}
+
+/* About Heading */
+.about-page h1 {
+    font-family: 'Aboli', sans-serif;
+    font-size: clamp(4rem, 9vw, 9rem);
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 35px;
+    color: #39382F;
+}
+
+/* About Text */
+.about-page-text {
+    width: 45%;
+    max-width: 570px;
+}
+
+.about-page-text p {
+    font-size: clamp(15px, 1.4vw, 21px);
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: 0.2px;
+    margin-bottom: 28px;
+    color: #39382F;
+}
+
+/* About Header Colors */
+body:has(.about-page) .top .logo,
+body:has(.about-page) .top nav a {
+    color: #39382F;
+}
+
+body:has(.about-page) .top nav a:hover {
+    color: #85836D;
+}
+
+body:has(.about-page) .top nav::after {
+    background-color: #39382F;
+}
+
+/* About Tablet */
+@media screen and (max-width: 1024px) {
+
+    .about-page {
+        padding: 170px 6% 50px;
+    }
+
+    .about-page h1 {
+        font-size: 7rem;
+    }
+
+    .about-page-text {
+        width: 55%;
+    }
+}
+
+/* About Mobile */
+@media screen and (max-width: 768px) {
+
+    .about-page {
+        padding: 125px 7% 30px;
+    }
+
+    .about-page h1 {
+        font-size: clamp(3rem, 10vw, 4rem);
+        margin-bottom: 18px;
+    }
+
+    .about-page-text {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .about-page-text p {
+        font-size: 14px;
+        line-height: 1.45;
+        margin-bottom: 14px;
+    }
+}
+
+/* About Very Small Screens */
+@media screen and (max-width: 480px) {
+
+    .about-page {
+        padding: 118px 7% 20px;
+    }
+
+    .about-page h1 {
+        font-size: 3rem;
+        margin-bottom: 15px;
+    }
+
+    .about-page-text p {
+        font-size: 12px;
+        line-height: 1.4;
+        margin-bottom: 12px;
+    }
+}
+
+/* =================================
+   CONTACT OVERLAY IN HOME PAGE
+================================= */
+
+.contact-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    min-height: 100%;
+    z-index: 4;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    /* No second GIF and no pale overlay */
+    background-image: none;
+    background-color: transparent;
+
+    transition:
+        opacity 0.7s ease,
+        visibility 0.7s ease;
+}
+
+/* Show Contact After Circle Expansion */
+.scene.contact-mode .contact-overlay {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Hide Home and About During Contact */
+.scene.contact-mode .home-content,
+.scene.contact-mode .about-content {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Keep the Shared GIF Visible */
+.scene.contact-mode .lens {
+    clip-path: circle(
+        150vmax at 50% var(--reveal-center-y, 55%)
+    );
+}
+
+/* =========================================
+   PORTFOLIO PAGE
+========================================= */
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Main Portfolio */
+.portfolio-page {
+    min-height: 100vh;
+    padding: 120px 6% 80px;
+    background-color: #F1EDE4;
+    color: #49483D;
+}
+
+/* =========================================
+   HEADER / NAVIGATION
+========================================= */
+
+body:has(.portfolio-page) .top {
+    color: #49483D;
+}
+
+body:has(.portfolio-page) .top a {
+    color: #49483D;
+}
+
+body:has(.portfolio-page) .top a:hover {
+    color: #85836D;
+}
+
+/* =========================================
+   CATEGORIES NAVIGATION
+========================================= */
+
+.categories {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 75px;
+    position: relative;
+    z-index: 20;
+}
+
+.categories a {
+    color: #49483D;
+    text-decoration: none;
+    font-size: 17px;
+    transition: color 0.3s ease;
+}
+
+.categories a:hover {
+    color: #85836D;
+}
+
+/* =========================================
+   PROJECT SECTIONS
+========================================= */
+
+.project-section {
+    margin-bottom: 100px;
+    scroll-margin-top: 120px;
+}
+
+/* Section Headings */
+.project-section > h1 {
+    font-family: "Playfair Display", serif;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: #49483D;
+    margin-bottom: 35px;
+}
+
+/* =========================================
+   PROJECT GRID
+========================================= */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: 25px;
+    row-gap: 55px;
+}
+
+/* Project Cards */
+.project-card {
+    display: block;
+    grid-column: span 2;
+    min-width: 0;
+    text-decoration: none;
+    color: #49483D;
+}
+
+/* Center Last Card */
+.project-grid:has(> .project-card:last-child:nth-child(3n + 1))
+.project-card:last-child {
+    grid-column: 3 / span 2;
+}
+
+/* Center Last Two Cards */
+.project-grid:has(> .project-card:last-child:nth-child(3n + 2))
+.project-card:nth-last-child(2) {
+    grid-column: 2 / span 2;
+}
+
+.project-grid:has(> .project-card:last-child:nth-child(3n + 2))
+.project-card:last-child {
+    grid-column: 4 / span 2;
+}
+
+/* =========================================
+   DIGITAL ILLUSTRATION LAYOUT
+========================================= */
+
+#digital-illustration .project-card:first-child {
+    grid-column: 1 / span 2;
+}
+
+#digital-illustration .project-card:last-child {
+    grid-column: 3 / span 2;
+}
+
+/* =========================================
+   PROJECT IMAGES
+========================================= */
+
+.project-card .project-image {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.project-card .project-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: inherit;
+    transition: transform 0.4s ease;
+}
+
+/* Arabic Scientists */
+#graphic-design .project-card:nth-child(2)
+.project-image img {
+    object-position: top center;
+}
+
+/* Event Poster Zoom */
+#graphic-design .project-card:nth-child(7)
+.project-image img {
+    transform: scale(1.2);
+}
+
+/* General Hover */
+.project-card:hover .project-image img {
+    transform: scale(1.03);
+}
+
+/* Event Poster Hover */
+#graphic-design .project-card:nth-child(7):hover
+.project-image img {
+    transform: scale(1.25);
+}
+
+/* =========================================
+   PROJECT TITLES
+========================================= */
+
+.project-card h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 21px;
+    font-weight: 400;
+    line-height: 1.3;
+    margin-top: 15px;
+    color: #49483D;
+}
+
+/* =========================================
+   TABLET - 2 COLUMNS
+========================================= */
+
+@media screen and (max-width: 1024px) {
+
+    .portfolio-page {
+        padding: 135px 5% 60px;
+    }
+
+    .categories {
+        gap: 22px;
+        margin-bottom: 60px;
+    }
+
+    .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 25px;
+        row-gap: 40px;
+    }
+
+    .project-card {
+        grid-column: auto !important;
+        width: 100%;
+    }
+
+    .project-card .project-image {
+        height: 300px;
+    }
+
+    .project-section > h1 {
+        font-size: 42px;
+    }
+}
+
+/* =========================================
+   MOBILE - ONE COLUMN
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    .portfolio-page {
+        padding: 130px 5% 45px;
+    }
+
+    .categories {
+        gap: 18px 22px;
+        margin-bottom: 50px;
+    }
+
+    .categories a {
+        font-size: 14px;
+    }
+
+    .project-section {
+        margin-bottom: 65px;
+    }
+
+    .project-section > h1 {
+        font-size: 36px;
+        margin-bottom: 25px;
+    }
+
+    /* One image per row in ALL categories */
+    .project-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .project-card {
+        grid-column: 1 / -1 !important;
+        width: 100%;
+    }
+
+    .project-card .project-image {
+        width: 100%;
+        height: 320px;
+    }
+
+    .project-card h2 {
+        font-size: 19px;
+        line-height: 1.3;
+        margin-top: 12px;
+    }
+
+    /* Reset special layouts */
+    #digital-illustration .project-card:first-child,
+    #digital-illustration .project-card:last-child {
+        grid-column: 1 / -1 !important;
+        width: 100%;
+    }
+}
+
+/* =========================================
+   VERY SMALL MOBILE
+========================================= */
+
+@media screen and (max-width: 380px) {
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card .project-image {
+        height: 280px;
+    }
+}
+
+
+
+/* =================================
+   INDIVIDUAL PROJECT PAGE
+================================= */
+
+/* Page Background */
+body:has(.project-details) {
+    background-color: #F1EDE4;
+    color: #49483D;
+}
+
+/* Header */
+body:has(.project-details) .top .logo,
+body:has(.project-details) .top nav a {
+    color: #49483D;
+}
+
+body:has(.project-details) .top nav::after {
+    background-color: #49483D;
+}
+
+body:has(.project-details) .top nav a:hover {
+    color: #85836D;
+}
+
+/* Main Container */
+.project-details {
+    min-height: 100vh;
+    padding: 125px 5.5% 55px;
+    background-color: #F1EDE4;
+    color: #49483D;
+}
+
+/* Back to Portfolio */
+.back-portfolio {
+    display: inline-block;
+    margin-bottom: 45px;
+    color: #49483D;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+.back-portfolio:hover {
+    color: #85836D;
+}
+
+/* Project Title */
+.project-details .project-title {
+    width: 100%;
+    margin: 0 0 55px;
+    text-align: left;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(55px, 7vw, 90px);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.1;
+}
+
+/* Main Image */
+.project-main-image {
+    width: 45%;
+    max-width: 550px;
+    margin: 0 auto 0 !important;
+    overflow: hidden;
+    border-radius: 0;
+}
+
+.project-main-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    cursor: zoom-in;
+}
+
+/* Project Description */
+.project-description {
+    width: 45%;
+    max-width: 550px;
+    margin: -20px auto 35px !important;
+}
+
+.project-description h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 29px;
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+.project-description p {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #49483D;
+}
+
+
+/* =================================
+   DETAIL IMAGES
+================================= */
+
+.project-details-images {
+    width: 90%;
+    max-width: 950px;
+    margin: 0 auto 40px !important;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px;
+}
+
+/* Image Frames */
+.detail-image {
+    width: 100%;
+    height: 210px;
+    overflow: hidden !important;
+    border-radius: 18px !important;
+    clip-path: inset(0 round 18px);
+}
+
+/* Images */
+.detail-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 18px !important;
+}
+
+/* First Image - Left Detail */
+.detail-image:first-child img {
+    transform: scale(1.8);
+    transform-origin: 20% 50%;
+}
+
+/* Second Image - Right Detail */
+.detail-image:last-child img {
+    transform: scale(1.8);
+    transform-origin: 80% 50%;
+}
+
+
+/* =================================
+   PROJECT INFORMATION
+================================= */
+
+.project-information {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto !important;
+    padding: 10px 0 !important;
+
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: center;
+    align-items: start;
+    gap: 75px;
+
+    border: none !important;
+}
+
+.project-information h3 {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.project-information p {
+    display: block;
+    font-size: 16px;
+    color: #49483D;
+}
+
+
+/* =================================
+   IMAGE LIGHTBOX
+================================= */
+
+.zoomable-image {
+    cursor: zoom-in;
+}
+
+.image-lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 40px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: rgba(0, 0, 0, 0.9);
+
+    opacity: 0;
+    visibility: hidden;
+    z-index: 9999;
+
+    transition:
+        opacity 0.35s ease,
+        visibility 0.35s ease;
+}
+
+/* Show Lightbox */
+.image-lightbox.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Enlarged Image */
+.image-lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+
+    border-radius: 8px;
+    transform: scale(0.8);
+    transition: transform 0.35s ease;
+    cursor: zoom-out;
+}
+
+/* Zoom Animation */
+.image-lightbox.active img {
+    transform: scale(1);
+}
+
+/* Close Button */
+.close-lightbox {
+    position: absolute;
+    top: 25px;
+    right: 40px;
+
+    color: white;
+    font-size: 45px;
+    font-weight: 300;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-lightbox:hover {
+    color: #85836D;
+}
+
+
+/* =================================
+   TABLET
+================================= */
+
+@media screen and (max-width: 1024px) {
+
+    .project-main-image,
+    .project-description {
+        width: 55%;
+    }
+
+    .project-details-images {
+        width: 96%;
+        gap: 25px;
+    }
+
+    .project-information {
+        gap: 45px;
+    }
+
+    .detail-image {
+        height: 210px;
+    }
+}
+
+
+/* =================================
+   MOBILE
+================================= */
+
+@media screen and (max-width: 600px) {
+
+    .project-details {
+        padding: 135px 5% 40px;
+    }
+
+    .back-portfolio {
+        margin-bottom: 35px;
+    }
+
+    .project-details .project-title {
+        font-size: 48px;
+        margin-bottom: 35px;
+    }
+
+    .project-main-image,
+    .project-description {
+        width: 75%;
+    }
+
+    .project-main-image {
+        margin-bottom: 0 !important;
+    }
+
+    .project-description {
+        margin-top: -20px !important;
+        margin-bottom: 35px !important;
+    }
+
+    .project-description h2 {
+        font-size: 25px;
+    }
+
+    .project-description p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .project-details-images {
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+        margin-bottom: 35px !important;
+    }
+
+    .detail-image {
+        height: 145px;
+        border-radius: 18px !important;
+        clip-path: inset(0 round 18px);
+    }
+
+    .detail-image img {
+        border-radius: 18px !important;
+    }
+
+    .detail-image:first-child img,
+    .detail-image:last-child img {
+        transform: scale(1.7);
+    }
+
+    .project-information {
+        width: 100%;
+        gap: 15px;
+    }
+
+    .project-information h3 {
+        font-size: 14px;
+    }
+
+    .project-information p {
+        font-size: 13px;
+    }
+
+    .image-lightbox {
+        padding: 20px;
+    }
+
+    .image-lightbox img {
+        max-width: 100%;
+        max-height: 85%;
+    }
+
+    .close-lightbox {
+        top: 15px;
+        right: 20px;
+        font-size: 38px;
+    }
+}
+
+
+/* =========================================
+   THE LITTLE LIGHT PROJECT PAGE
+========================================= */
+
+/* General Page */
+.little-light-page {
+    background-color: #F1EDE4;
+    color: #49483D;
+}
+
+/* Header */
+.little-light-page .top {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Main Project Container */
+.little-light-page .project-details {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 65px 5.5% 80px;
+    display: block;
+}
+
+/* =========================================
+   BACK TO PORTFOLIO
+========================================= */
+
+.little-light-page .back-to-portfolio {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin: 0 0 55px;
+
+    color: #49483D;
+    font-size: 16px;
+    text-decoration: none;
+
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.little-light-page .back-to-portfolio:hover {
+    color: #85836D;
+}
+
+.little-light-page .back-to-portfolio span {
+    transition: transform 0.3s ease;
+}
+
+.little-light-page .back-to-portfolio:hover span {
+    transform: translateX(-5px);
+}
+
+
+/* =========================================
+   PROJECT TITLE
+========================================= */
+
+.little-light-page .project-title {
+    margin: 0 0 55px;
+
+    color: #49483D;
+
+    font-family: "Playfair Display", serif;
+    font-size: clamp(58px, 6vw, 82px);
+    font-style: italic;
+    font-weight: 400;
+
+    line-height: 1.1;
+    text-align: left;
+}
+
+
+/* =========================================
+   MAIN ANIMATED IMAGE
+========================================= */
+
+.little-light-page .project-main-image {
+    width: clamp(450px, 48vw, 620px);
+    max-width: 90%;
+
+    height: auto;
+
+    margin: 0 auto 35px;
+
+    overflow: visible;
+    cursor: zoom-in;
+}
+
+.little-light-page .project-main-image img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    object-fit: contain;
+    object-position: center;
+
+    cursor: zoom-in;
+}
+
+
+/* =========================================
+   PROJECT DESCRIPTION
+========================================= */
+
+.little-light-page .project-description {
+    width: clamp(450px, 48vw, 620px);
+    max-width: 90%;
+
+    margin: 0 auto 50px;
+    padding: 0;
+
+    color: #49483D;
+
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.little-light-page .project-description p {
+    margin: 0 0 18px;
+}
+
+
+/* =========================================
+   DETAIL IMAGES
+========================================= */
+
+/* Images Container */
+.little-light-page .project-details-images {
+    width: 85%;
+    max-width: 850px;
+
+    margin: 0 auto 50px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+/* Image Frames */
+.little-light-page .project-details-images .detail-image {
+    width: 100%;
+    height: 190px;
+
+    overflow: hidden;
+    border-radius: 20px;
+
+    position: relative;
+}
+
+/* Images Inside Frames */
+.little-light-page .project-details-images .detail-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transform: scale(1.8);
+    transform-origin: center;
+}
+
+/* First Image: Glowing Light / Fire */
+.little-light-page .detail-left img {
+    object-position: 100% 100%;
+}
+
+/* Second Image: Girl's Face */
+.little-light-page .detail-right img {
+    object-position: 43% 30%;
+}
+
+
+/* =========================================
+   PROJECT INFORMATION
+========================================= */
+
+.little-light-page .project-information {
+    width: fit-content;
+    max-width: 100%;
+
+    margin: 0 auto;
+    padding: 10px 0;
+
+    display: grid;
+    grid-template-columns: auto auto auto;
+    gap: 75px;
+
+    justify-content: center;
+    align-items: start;
+
+    color: #49483D;
+    border: none;
+}
+
+.little-light-page .project-information h3 {
+    margin: 0 0 12px;
+
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.little-light-page .project-information p {
+    margin: 0;
+    font-size: 18px;
+}
+
+
+/* =========================================
+   IMAGE LIGHTBOX
+========================================= */
+
+.little-light-page .image-lightbox {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 40px;
+    box-sizing: border-box;
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0, 0, 0, 0.9);
+
+    z-index: 9999;
+}
+
+/* Show Lightbox */
+.little-light-page .image-lightbox.active {
+    display: flex;
+}
+
+/* Enlarged Image */
+.little-light-page .image-lightbox img {
+    display: block;
+
+    max-width: 90%;
+    max-height: 90vh;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* Close Button */
+.little-light-page .close-lightbox {
+    position: absolute;
+
+    top: 20px;
+    right: 35px;
+
+    padding: 0;
+
+    border: none;
+    background: none;
+
+    color: white;
+    font-size: 45px;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   PROJECT FOOTER
+========================================= */
+
+.little-light-page .project-footer {
+    width: 100%;
+    min-height: 80px;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media screen and (max-width: 1024px) {
+
+    .little-light-page .project-details {
+        padding: 65px 5% 60px;
+    }
+
+    .little-light-page .project-main-image,
+    .little-light-page .project-description {
+        width: 55%;
+    }
+
+    .little-light-page .project-details-images {
+        width: 96%;
+        gap: 22px;
+    }
+
+    .little-light-page .project-information {
+        gap: 40px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    .little-light-page .project-details {
+        padding: 50px 5% 50px;
+    }
+
+    .little-light-page .back-to-portfolio {
+        margin-bottom: 40px;
+    }
+
+    .little-light-page .project-title {
+        font-size: 46px;
+        margin-bottom: 40px;
+    }
+
+    .little-light-page .project-main-image,
+    .little-light-page .project-description {
+        width: 85%;
+        max-width: 100%;
+    }
+
+    .little-light-page .project-main-image {
+        margin-bottom: 25px;
+    }
+
+    .little-light-page .project-description {
+        margin-bottom: 40px;
+        font-size: 14px;
+    }
+
+    .little-light-page .project-details-images {
+        width: 100%;
+        gap: 15px;
+    }
+
+    .little-light-page .project-details-images .detail-image {
+        height: 165px;
+    }
+
+    .little-light-page .project-information {
+        width: 100%;
+        gap: 20px;
+    }
+
+    .little-light-page .project-information h3,
+    .little-light-page .project-information p {
+        font-size: 14px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+    .little-light-page .project-details {
+        padding: 45px 5% 40px;
+    }
+
+    .little-light-page .project-title {
+        font-size: 38px;
+    }
+
+    .little-light-page .project-main-image,
+    .little-light-page .project-description {
+        width: 100%;
+    }
+
+    .little-light-page .project-details-images {
+        grid-template-columns: 1fr;
+    }
+
+    .little-light-page .project-details-images .detail-image {
+        height: 190px;
+    }
+
+    .little-light-page .project-information {
+        grid-template-columns: repeat(2, auto);
+        justify-content: start;
+        row-gap: 25px;
+    }
+
+    .little-light-page .image-lightbox {
+        padding: 20px;
+    }
+
+    .little-light-page .image-lightbox img {
+        max-width: 100%;
+        max-height: 85vh;
+    }
+
+    .little-light-page .close-lightbox {
+        top: 15px;
+        right: 20px;
+        font-size: 38px;
+    }
+
+}
+
+
+/* =========================================
+   THE LITTLE LIGHT - SPACING & IMAGE SIZE
+========================================= */
+
+/* Main Page Spacing */
+.little-light-page .project-details {
+    padding: 75px 5.5% 100px !important;
+}
+
+/* Back to Portfolio */
+.little-light-page .back-to-portfolio {
+    margin-bottom: 65px !important;
+}
+
+/* Project Title */
+.little-light-page .project-title {
+    margin-bottom: 65px !important;
+    font-size: clamp(65px, 6vw, 85px) !important;
+    line-height: 1.15;
+}
+
+/* Main GIF - Larger */
+.little-light-page .project-main-image {
+    width: clamp(550px, 55vw, 750px) !important;
+    max-width: 90% !important;
+    height: auto !important;
+    margin: 0 auto 45px !important;
+    display: block;
+    overflow: visible !important;
+}
+
+.little-light-page .project-main-image img {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+}
+
+/* Description - More Space */
+.little-light-page .project-description {
+    width: clamp(550px, 55vw, 750px) !important;
+    max-width: 90% !important;
+    margin: 0 auto 65px !important;
+    padding: 0 !important;
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+.little-light-page .project-description p {
+    margin-bottom: 24px !important;
+}
+
+/* Detail Images */
+.little-light-page .project-details-images {
+    width: 85% !important;
+    max-width: 1000px !important;
+    margin: 0 auto 65px !important;
+    gap: 35px !important;
+}
+
+/* Detail Image Frames */
+.little-light-page .project-details-images .detail-image {
+    height: 210px !important;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* Project Information */
+.little-light-page .project-information {
+    margin: 0 auto !important;
+    gap: 85px !important;
+    padding-top: 10px;
+}
+
+.little-light-page .project-information h3 {
+    margin-bottom: 14px !important;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media screen and (max-width: 1024px) {
+
+    .little-light-page .project-main-image,
+    .little-light-page .project-description {
+        width: 65% !important;
+    }
+
+    .little-light-page .project-details-images {
+        width: 92% !important;
+    }
+
+    .little-light-page .project-information {
+        gap: 45px !important;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    .little-light-page .project-details {
+        padding: 55px 5% 65px !important;
+    }
+
+    .little-light-page .back-to-portfolio {
+        margin-bottom: 45px !important;
+    }
+
+    .little-light-page .project-title {
+        font-size: 48px !important;
+        margin-bottom: 45px !important;
+    }
+
+    .little-light-page .project-main-image,
+    .little-light-page .project-description {
+        width: 90% !important;
+        max-width: 100% !important;
+    }
+
+    .little-light-page .project-main-image {
+        margin-bottom: 30px !important;
+    }
+
+    .little-light-page .project-description {
+        margin-bottom: 45px !important;
+        font-size: 15px;
+    }
+
+    .little-light-page .project-details-images {
+        width: 100% !important;
+        gap: 15px !important;
+        margin-bottom: 45px !important;
+    }
+
+    .little-light-page .project-details-images .detail-image {
+        height: 160px !important;
+    }
+
+    .little-light-page .project-information {
+        gap: 20px !important;
+    }
+}
+
+/* Small Mobile */
+@media screen and (max-width: 480px) {
+
+    .little-light-page .project-details-images {
+        grid-template-columns: 1fr;
+    }
+
+    .little-light-page .project-details-images .detail-image {
+        height: 190px !important;
+    }
+
+    .little-light-page .project-information {
+        grid-template-columns: repeat(2, auto);
+        justify-content: start;
+        row-gap: 25px;
+    }
+}
+
+
+/* =========================================
+   EGYPTIAN COUNTRYSIDE PROJECT PAGE
+========================================= */
+
+/* General Page */
+.egyptian-countryside-page {
+    background-color: #F1EDE4;
+    color: #49483D;
+}
+
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.egyptian-countryside-page .project-details {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 115px 5.5% 100px;
+    display: block;
+}
+
+
+/* =========================================
+   BACK TO PORTFOLIO
+========================================= */
+
+.egyptian-countryside-page .back-to-portfolio {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 15px;
+    margin-bottom: 75px;
+    padding: 5px 0;
+
+    color: #49483D;
+    font-size: 16px;
+    text-decoration: none;
+
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.egyptian-countryside-page .back-to-portfolio:hover {
+    color: #85836D;
+}
+
+.egyptian-countryside-page .back-to-portfolio span {
+    transition: transform 0.3s ease;
+}
+
+.egyptian-countryside-page .back-to-portfolio:hover span {
+    transform: translateX(-5px);
+}
+
+
+/* =========================================
+   PROJECT TITLE
+========================================= */
+
+.egyptian-countryside-page .project-title {
+    display: block;
+
+    margin: 0 0 75px !important;
+
+    color: #49483D;
+
+    font-family: "Playfair Display", serif;
+    font-size: clamp(55px, 6vw, 82px);
+    font-style: italic;
+    font-weight: 400;
+
+    line-height: 1.15;
+    text-align: left;
+}
+
+
+/* =========================================
+   MAIN PROJECT IMAGE
+========================================= */
+
+.egyptian-countryside-page .project-main-image {
+    position: relative;
+    display: block;
+    float: none;
+
+    width: clamp(650px, 75vw, 1150px);
+    max-width: 92%;
+
+    height: auto;
+
+    margin: 0 auto 65px !important;
+
+    overflow: visible;
+    cursor: zoom-in;
+}
+
+.egyptian-countryside-page .project-main-image img {
+    display: block;
+    position: static;
+    float: none;
+
+    width: 100%;
+    height: auto;
+
+    object-fit: contain;
+    object-position: center;
+
+    cursor: zoom-in;
+}
+
+
+/* =========================================
+   PROJECT DESCRIPTION
+========================================= */
+
+.egyptian-countryside-page .project-description {
+    position: relative;
+    display: block;
+    float: none;
+    clear: both;
+
+    top: auto;
+    transform: none;
+
+    width: clamp(650px, 75vw, 1150px);
+    max-width: 92%;
+
+    margin: 0 auto 75px !important;
+    padding: 0;
+
+    color: #49483D;
+
+    font-size: 17px;
+    line-height: 1.7;
+
+    z-index: 1;
+}
+
+.egyptian-countryside-page .project-description p {
+    margin: 0 0 25px;
+}
+
+
+/* =========================================
+   DETAIL IMAGES
+========================================= */
+
+/* Images Container */
+.egyptian-countryside-page .project-details-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    width: 85%;
+    max-width: 1000px;
+
+    gap: 30px;
+    margin: 0 auto 75px;
+}
+
+/* Image Frames */
+.egyptian-countryside-page .project-details-images .detail-image {
+    position: relative;
+
+    width: 100%;
+    height: 210px;
+
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+/* Images Inside Frames */
+.egyptian-countryside-page .project-details-images .detail-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transform: scale(2.2);
+    transition: transform 0.4s ease;
+}
+
+/* First Image: Cat and Tree */
+.egyptian-countryside-page .detail-left img {
+    object-position: 12% 75%;
+    transform-origin: 12% 75%;
+}
+
+/* Second Image: Children and Nile */
+.egyptian-countryside-page .detail-right img {
+    object-position: 78% 65%;
+    transform-origin: 78% 65%;
+}
+
+
+/* =========================================
+   PROJECT INFORMATION
+========================================= */
+
+.egyptian-countryside-page .project-information {
+    width: fit-content;
+    max-width: 100%;
+
+    margin: 0 auto !important;
+    padding: 10px 0;
+
+    display: grid;
+    grid-template-columns: auto auto auto;
+
+    gap: 85px;
+
+    justify-content: center;
+    align-items: start;
+
+    color: #49483D;
+    border: none;
+}
+
+.egyptian-countryside-page .project-information h3 {
+    margin: 0 0 14px;
+
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.egyptian-countryside-page .project-information p {
+    margin: 0;
+    font-size: 18px;
+}
+
+
+/* =========================================
+   IMAGE LIGHTBOX
+========================================= */
+
+.egyptian-countryside-page .image-lightbox {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 40px;
+    box-sizing: border-box;
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0, 0, 0, 0.9);
+
+    z-index: 9999;
+}
+
+/* Show Lightbox */
+.egyptian-countryside-page .image-lightbox.active {
+    display: flex;
+}
+
+/* Enlarged Image */
+.egyptian-countryside-page .image-lightbox img {
+    display: block;
+
+    max-width: 94%;
+    max-height: 90vh;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* Close Button */
+.egyptian-countryside-page .close-lightbox {
+    position: absolute;
+
+    top: 20px;
+    right: 35px;
+
+    padding: 0;
+
+    border: none;
+    background: none;
+
+    color: white;
+    font-size: 45px;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   PROJECT FOOTER
+========================================= */
+
+.egyptian-countryside-page .project-footer {
+    width: 100%;
+    min-height: 80px;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media screen and (max-width: 1024px) {
+
+    .egyptian-countryside-page .project-main-image,
+    .egyptian-countryside-page .project-description {
+        width: 85%;
+    }
+
+    .egyptian-countryside-page .project-details-images {
+        width: 92%;
+        gap: 22px;
+    }
+
+    .egyptian-countryside-page .project-information {
+        gap: 45px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    .egyptian-countryside-page .project-details {
+        padding: 55px 5% 65px;
+    }
+
+    .egyptian-countryside-page .back-to-portfolio {
+        margin-bottom: 45px;
+    }
+
+    .egyptian-countryside-page .project-title {
+        font-size: 46px;
+        margin-bottom: 45px !important;
+    }
+
+    .egyptian-countryside-page .project-main-image,
+    .egyptian-countryside-page .project-description {
+        width: 95%;
+        max-width: 100%;
+    }
+
+    .egyptian-countryside-page .project-main-image {
+        margin-bottom: 35px !important;
+    }
+
+    .egyptian-countryside-page .project-description {
+        margin-top: 0 !important;
+        margin-bottom: 45px !important;
+        font-size: 15px;
+    }
+
+    .egyptian-countryside-page .project-details-images {
+        width: 100%;
+        gap: 15px;
+        margin-bottom: 45px;
+    }
+
+    .egyptian-countryside-page .project-details-images .detail-image {
+        height: 165px;
+    }
+
+    .egyptian-countryside-page .project-information {
+        gap: 20px;
+    }
+
+    .egyptian-countryside-page .project-information h3,
+    .egyptian-countryside-page .project-information p {
+        font-size: 14px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+    .egyptian-countryside-page .project-details {
+        padding: 45px 5% 40px;
+    }
+
+    .egyptian-countryside-page .project-title {
+        font-size: 38px;
+    }
+
+    .egyptian-countryside-page .project-main-image,
+    .egyptian-countryside-page .project-description {
+        width: 100%;
+    }
+
+    .egyptian-countryside-page .project-details-images {
+        grid-template-columns: 1fr;
+    }
+
+    .egyptian-countryside-page .project-details-images .detail-image {
+        height: 190px;
+    }
+
+    .egyptian-countryside-page .project-information {
+        grid-template-columns: repeat(2, auto);
+        justify-content: start;
+        row-gap: 25px;
+    }
+
+    .egyptian-countryside-page .image-lightbox {
+        padding: 20px;
+    }
+
+    .egyptian-countryside-page .image-lightbox img {
+        max-width: 100%;
+        max-height: 85vh;
+    }
+
+    .egyptian-countryside-page .close-lightbox {
+        top: 15px;
+        right: 20px;
+        font-size: 38px;
+    }
+
+}
+
+
+
+/* =========================================
+   COLLAGE PROJECT PAGE
+========================================= */
+
+/* General Page */
+.collage-page {
+    background-color: #F1EDE4;
+    color: #49483D;
+}
+
+/* Main Container */
+.collage-page .project-details {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 115px 5.5% 100px;
+    display: block;
+}
+
+
+/* =========================================
+   BACK TO PORTFOLIO
+========================================= */
+
+.collage-page .back-to-portfolio {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 15px;
+    margin-bottom: 75px;
+    padding: 5px 0;
+
+    color: #49483D;
+    font-size: 16px;
+    text-decoration: none;
+
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.collage-page .back-to-portfolio:hover {
+    color: #85836D;
+}
+
+.collage-page .back-to-portfolio span {
+    transition: transform 0.3s ease;
+}
+
+.collage-page .back-to-portfolio:hover span {
+    transform: translateX(-5px);
+}
+
+
+/* =========================================
+   PROJECT TITLE
+========================================= */
+
+.collage-page .project-title {
+    margin: 0 0 75px;
+
+    color: #49483D;
+
+    font-family: "Playfair Display", serif;
+    font-size: clamp(55px, 6vw, 82px);
+    font-style: italic;
+    font-weight: 400;
+
+    line-height: 1.15;
+    text-align: left;
+}
+
+
+/* =========================================
+   MAIN PROJECT IMAGE
+========================================= */
+
+.collage-page .project-main-image {
+    position: relative;
+    display: block;
+
+    width: clamp(500px, 55vw, 850px);
+    max-width: 92%;
+
+    height: auto;
+
+    margin: 0 auto 65px;
+
+    overflow: visible;
+    cursor: zoom-in;
+}
+
+.collage-page .project-main-image img {
+    display: block;
+    position: relative;
+
+    width: 100%;
+    height: auto;
+
+    object-fit: contain;
+    object-position: center;
+
+    cursor: zoom-in;
+}
+
+
+/* =========================================
+   PROJECT DESCRIPTION
+========================================= */
+
+.collage-page .project-description {
+    position: relative;
+    display: block;
+    clear: both;
+
+    transform: none;
+    top: auto;
+
+    width: clamp(500px, 55vw, 850px);
+    max-width: 92%;
+
+    margin: 0 auto 75px;
+    padding: 0;
+
+    color: #49483D;
+
+    font-size: 17px;
+    line-height: 1.7;
+
+    z-index: 1;
+}
+
+.collage-page .project-description p {
+    margin: 0 0 25px;
+}
+
+
+/* =========================================
+   DETAIL IMAGES
+========================================= */
+
+/* Images Container */
+.collage-page .project-details-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    width: 85%;
+    max-width: 1000px;
+
+    gap: 30px;
+    margin: 0 auto 75px;
+}
+
+/* Image Frames */
+.collage-page .project-details-images .detail-image {
+    position: relative;
+
+    width: 100%;
+    height: 210px;
+
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+/* Images Inside Frames */
+.collage-page .project-details-images .detail-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    transform: scale(2.2);
+    transform-origin: center;
+}
+
+/* First Image: Camera, Woman and Flower */
+.collage-page .detail-left img {
+    object-position: 30% 55%;
+}
+
+/* Second Image: Minaret and Geometric Elements */
+.collage-page .detail-right img {
+    object-position: 58% 25%;
+}
+
+
+/* =========================================
+   PROJECT INFORMATION
+========================================= */
+
+.collage-page .project-information {
+    width: fit-content;
+    max-width: 100%;
+
+    margin: 0 auto;
+    padding: 10px 0;
+
+    display: grid;
+    grid-template-columns: auto auto auto;
+
+    gap: 85px;
+
+    justify-content: center;
+    align-items: start;
+
+    color: #49483D;
+    border: none;
+}
+
+.collage-page .project-information h3 {
+    margin: 0 0 14px;
+
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.collage-page .project-information p {
+    margin: 0;
+    font-size: 18px;
+}
+
+
+/* =========================================
+   IMAGE LIGHTBOX
+========================================= */
+
+.collage-page .image-lightbox {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 40px;
+    box-sizing: border-box;
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0, 0, 0, 0.9);
+
+    z-index: 9999;
+}
+
+/* Show Lightbox */
+.collage-page .image-lightbox.active {
+    display: flex;
+}
+
+/* Enlarged Image */
+.collage-page .image-lightbox img {
+    display: block;
+
+    max-width: 94%;
+    max-height: 90vh;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* Close Button */
+.collage-page .close-lightbox {
+    position: absolute;
+
+    top: 20px;
+    right: 35px;
+
+    padding: 0;
+
+    border: none;
+    background: none;
+
+    color: white;
+    font-size: 45px;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   PROJECT FOOTER
+========================================= */
+
+.collage-page .project-footer {
+    width: 100%;
+    min-height: 80px;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media screen and (max-width: 1024px) {
+
+    .collage-page .project-main-image,
+    .collage-page .project-description {
+        width: 75%;
+    }
+
+    .collage-page .project-details-images {
+        width: 92%;
+        gap: 22px;
+    }
+
+    .collage-page .project-information {
+        gap: 45px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    .collage-page .project-details {
+        padding: 55px 5% 65px;
+    }
+
+    .collage-page .back-to-portfolio {
+        margin-bottom: 45px;
+    }
+
+    .collage-page .project-title {
+        font-size: 46px;
+        margin-bottom: 45px;
+    }
+
+    .collage-page .project-main-image,
+    .collage-page .project-description {
+        width: 95%;
+        max-width: 100%;
+    }
+
+    .collage-page .project-main-image {
+        margin-bottom: 35px;
+    }
+
+    .collage-page .project-description {
+        margin-bottom: 45px;
+        font-size: 15px;
+    }
+
+    .collage-page .project-details-images {
+        width: 100%;
+        gap: 15px;
+        margin-bottom: 45px;
+    }
+
+    .collage-page .project-details-images .detail-image {
+        height: 165px;
+    }
+
+    .collage-page .project-information {
+        gap: 20px;
+    }
+
+    .collage-page .project-information h3,
+    .collage-page .project-information p {
+        font-size: 14px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+    .collage-page .project-details {
+        padding: 45px 5% 40px;
+    }
+
+    .collage-page .project-title {
+        font-size: 38px;
+    }
+
+    .collage-page .project-main-image,
+    .collage-page .project-description {
+        width: 100%;
+    }
+
+    .collage-page .project-details-images {
+        grid-template-columns: 1fr;
+    }
+
+    .collage-page .project-details-images .detail-image {
+        height: 190px;
+    }
+
+    .collage-page .project-information {
+        grid-template-columns: repeat(2, auto);
+        justify-content: start;
+        row-gap: 25px;
+    }
+
+    .collage-page .image-lightbox {
+        padding: 20px;
+    }
+
+    .collage-page .image-lightbox img {
+        max-width: 100%;
+        max-height: 85vh;
+    }
+
+    .collage-page .close-lightbox {
+        top: 15px;
+        right: 20px;
+        font-size: 38px;
+    }
+
+}
+
+
+/* =========================================
+   COLLAGE - FINAL ADJUSTMENTS
+========================================= */
+
+/* Main Image: Slightly Smaller */
+.collage-page .project-main-image {
+    width: clamp(450px, 48vw, 740px) !important;
+    max-width: 92%;
+    margin: 0 auto 85px !important;
+}
+
+.collage-page .project-main-image img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* More Space Between Image and Description */
+.collage-page .project-description {
+    width: clamp(450px, 48vw, 740px) !important;
+    max-width: 92%;
+    margin: 0 auto 75px !important;
+    position: relative;
+    clear: both;
+    transform: none;
+}
+
+/* First Detail Image: Upper Part (Mosque and Birds) */
+.collage-page .detail-left img {
+    object-position: center 8% !important;
+    transform: scale(2.2) !important;
+    transform-origin: center top !important;
+}
+
+/* Keep Second Detail Image As It Is */
+.collage-page .detail-right img {
+    object-position: 58% 25%;
+    transform: scale(2.2);
+}
+
+
+
+
+
+/* =========================================
+   BULLYING PROJECT PAGE
+========================================= */
+
+.bullying-page {
+    background-color: #F1EDE4;
+    color: #49483D;
+}
+
+/* Main Container */
+.bullying-page .project-details {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 115px 5.5% 100px;
+    display: block;
+}
+
+
+/* =========================================
+   BACK TO PORTFOLIO
+========================================= */
+
+.bullying-page .back-to-portfolio {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 15px;
+    margin-bottom: 75px;
+    padding: 5px 0;
+
+    color: #49483D;
+    font-size: 16px;
+    text-decoration: none;
+
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.bullying-page .back-to-portfolio:hover {
+    color: #85836D;
+}
+
+.bullying-page .back-to-portfolio span {
+    transition: transform 0.3s ease;
+}
+
+.bullying-page .back-to-portfolio:hover span {
+    transform: translateX(-5px);
+}
+
+
+/* =========================================
+   PROJECT TITLE
+========================================= */
+
+.bullying-page .project-title {
+    margin: 0 0 75px;
+
+    color: #49483D;
+
+    font-family: "Playfair Display", serif;
+    font-size: clamp(55px, 6vw, 82px);
+    font-style: italic;
+    font-weight: 400;
+
+    line-height: 1.15;
+    text-align: left;
+}
+
+
+/* =========================================
+   MAIN PROJECT IMAGE
+========================================= */
+
+.bullying-page .project-main-image {
+    position: relative;
+    display: block;
+
+    width: clamp(400px, 42vw, 650px);
+    max-width: 92%;
+
+    height: auto;
+
+    margin: 0 auto 85px;
+
+    overflow: visible;
+    cursor: zoom-in;
+}
+
+.bullying-page .project-main-image img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    object-fit: contain;
+    object-position: center;
+
+    cursor: zoom-in;
+}
+
+
+/* =========================================
+   PROJECT DESCRIPTION
+========================================= */
+
+.bullying-page .project-description {
+    position: relative;
+    display: block;
+    clear: both;
+
+    transform: none;
+    top: auto;
+
+    width: clamp(450px, 48vw, 740px);
+    max-width: 92%;
+
+    margin: 0 auto 75px;
+    padding: 0;
+
+    color: #49483D;
+
+    font-size: 17px;
+    line-height: 1.7;
+
+    z-index: 1;
+}
+
+.bullying-page .project-description p {
+    margin: 0 0 25px;
+}
+
+
+/* =========================================
+   DETAIL IMAGES
+========================================= */
+
+.bullying-page .project-details-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    width: 85%;
+    max-width: 1000px;
+
+    gap: 30px;
+    margin: 0 auto 75px;
+}
+
+/* Image Frames */
+.bullying-page .project-details-images .detail-image {
+    position: relative;
+
+    width: 100%;
+    height: 210px;
+
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+/* Images Inside Frames */
+.bullying-page .project-details-images .detail-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    transform: scale(2.2);
+    transform-origin: center;
+}
+
+/* First Image: Main Figure and Arabic Typography */
+.bullying-page .detail-left img {
+    object-position: 50% 35%;
+    transform-origin: center 35%;
+}
+
+/* Second Image: Words Trap You Typography */
+.bullying-page .detail-right img {
+    object-position: 50% 88%;
+    transform-origin: center 88%;
+}
+
+
+/* =========================================
+   PROJECT INFORMATION
+========================================= */
+
+.bullying-page .project-information {
+    width: fit-content;
+    max-width: 100%;
+
+    margin: 0 auto;
+    padding: 10px 0;
+
+    display: grid;
+    grid-template-columns: auto auto auto;
+
+    gap: 85px;
+
+    justify-content: center;
+    align-items: start;
+
+    color: #49483D;
+    border: none;
+}
+
+.bullying-page .project-information h3 {
+    margin: 0 0 14px;
+
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.bullying-page .project-information p {
+    margin: 0;
+    font-size: 18px;
+}
+
+
+/* =========================================
+   IMAGE LIGHTBOX
+========================================= */
+
+.bullying-page .image-lightbox {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 40px;
+    box-sizing: border-box;
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0, 0, 0, 0.9);
+
+    z-index: 9999;
+}
+
+.bullying-page .image-lightbox.active {
+    display: flex;
+}
+
+.bullying-page .image-lightbox img {
+    display: block;
+
+    max-width: 94%;
+    max-height: 90vh;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.bullying-page .close-lightbox {
+    position: absolute;
+
+    top: 20px;
+    right: 35px;
+
+    padding: 0;
+
+    border: none;
+    background: none;
+
+    color: white;
+    font-size: 45px;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   PROJECT FOOTER
+========================================= */
+
+.bullying-page .project-footer {
+    width: 100%;
+    min-height: 80px;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media screen and (max-width: 1024px) {
+
+    .bullying-page .project-main-image {
+        width: 55%;
+    }
+
+    .bullying-page .project-description {
+        width: 75%;
+    }
+
+    .bullying-page .project-details-images {
+        width: 92%;
+        gap: 22px;
+    }
+
+    .bullying-page .project-information {
+        gap: 45px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    .bullying-page .project-details {
+        padding: 55px 5% 65px;
+    }
+
+    .bullying-page .back-to-portfolio {
+        margin-bottom: 45px;
+    }
+
+    .bullying-page .project-title {
+        font-size: 46px;
+        margin-bottom: 45px;
+    }
+
+    .bullying-page .project-main-image {
+        width: 75%;
+        max-width: 100%;
+        margin-bottom: 45px;
+    }
+
+    .bullying-page .project-description {
+        width: 95%;
+        max-width: 100%;
+        margin-bottom: 45px;
+        font-size: 15px;
+    }
+
+    .bullying-page .project-details-images {
+        width: 100%;
+        gap: 15px;
+        margin-bottom: 45px;
+    }
+
+    .bullying-page .project-details-images .detail-image {
+        height: 165px;
+    }
+
+    .bullying-page .project-information {
+        gap: 20px;
+    }
+
+    .bullying-page .project-information h3,
+    .bullying-page .project-information p {
+        font-size: 14px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+    .bullying-page .project-details {
+        padding: 45px 5% 40px;
+    }
+
+    .bullying-page .project-title {
+        font-size: 38px;
+    }
+
+    .bullying-page .project-main-image {
+        width: 90%;
+    }
+
+    .bullying-page .project-description {
+        width: 100%;
+    }
+
+    .bullying-page .project-details-images {
+        grid-template-columns: 1fr;
+    }
+
+    .bullying-page .project-details-images .detail-image {
+        height: 190px;
+    }
+
+    .bullying-page .project-information {
+        grid-template-columns: repeat(2, auto);
+        justify-content: start;
+        row-gap: 25px;
+    }
+
+    .bullying-page .image-lightbox {
+        padding: 20px;
+    }
+
+    .bullying-page .image-lightbox img {
+        max-width: 100%;
+        max-height: 85vh;
+    }
+
+    .bullying-page .close-lightbox {
+        top: 15px;
+        right: 20px;
+        font-size: 38px;
+    }
+
+}
+
+
+/* =========================================
+   BULLYING - FINAL ADJUSTMENTS
+========================================= */
+
+/* Main Image */
+.bullying-page .project-main-image {
+    width: 500px !important;
+    max-width: 90% !important;
+    height: auto !important;
+    margin: 0 auto 55px !important;
+    display: block !important;
+    position: relative !important;
+}
+
+.bullying-page .project-main-image img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+}
+
+
+/* Description Spacing */
+.bullying-page .project-description {
+    position: relative !important;
+    display: block !important;
+    clear: both !important;
+
+    width: 740px !important;
+    max-width: 90% !important;
+
+    margin: 0 auto 65px !important;
+    padding: 0 !important;
+
+    transform: none !important;
+    top: auto !important;
+
+    line-height: 1.7 !important;
+}
+
+
+/* Detail Images Layout */
+.bullying-page .project-details-images {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+
+    width: 85% !important;
+    max-width: 1000px !important;
+
+    gap: 30px !important;
+    margin: 0 auto 70px !important;
+}
+
+
+/* Detail Image Frames */
+.bullying-page .project-details-images .detail-image {
+    width: 100% !important;
+    height: 210px !important;
+
+    overflow: hidden !important;
+    border-radius: 18px !important;
+}
+
+
+/* Detail Images */
+.bullying-page .project-details-images .detail-image img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+
+    object-fit: cover !important;
+    transform: none !important;
+}
+
+
+/* First Image: Top Part of Poster */
+.bullying-page .detail-left img {
+    object-position: center 5% !important;
+}
+
+
+/* Second Image: Middle Part of Poster */
+.bullying-page .detail-right img {
+    object-position: center 48% !important;
+}
+
+
+/* Mobile */
+@media screen and (max-width: 768px) {
+
+    .bullying-page .project-main-image {
+        width: 85% !important;
+        margin-bottom: 40px !important;
+    }
+
+    .bullying-page .project-description {
+        width: 95% !important;
+        margin-bottom: 45px !important;
+    }
+
+    .bullying-page .project-details-images {
+        width: 100% !important;
+        gap: 15px !important;
+    }
+
+    .bullying-page .project-details-images .detail-image {
+        height: 165px !important;
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .bullying-page .project-details-images {
+        grid-template-columns: 1fr !important;
+    }
+
+    .bullying-page .project-details-images .detail-image {
+        height: 190px !important;
+    }
+}
+
+/* =================================
+   STOP WAR PROJECT PAGE
+================================= */
+
+/* Main Project Container */
+.stop-war-page .project-details {
+    padding: 70px 5.5% 100px;
+   
+}
+
+/* Back to Portfolio */
+.stop-war-page .back-to-portfolio {
+    display: inline-block;
+    position: relative;
+    z-index: 10;
+    margin-top: 35px;
+    margin-bottom: 45px;
+    text-decoration: none;
+    color: #49483D;
+    font-size: 16px;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.stop-war-page .back-to-portfolio:hover {
+    opacity: 0.6;
+}
+
+/* Project Title */
+.stop-war-page .project-title {
+    font-size: 58px;
+    font-style: italic;
+    color: #49483D;
+    margin-bottom: 55px;
+}
+
+/* =================================
+   MAIN PROJECT IMAGE
+================================= */
+
+.stop-war-page .project-main-image {
+    width: 430px;
+    max-width: 90%;
+    margin: 0 auto;
+}
+
+.stop-war-page .project-main-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: pointer;
+}
+
+/* =================================
+   PROJECT DESCRIPTION
+================================= */
+
+.stop-war-page .project-description {
+    position: relative;
+    clear: both;
+    z-index: 1;
+    width: 650px;
+    max-width: 90%;
+    margin: 65px auto 50px;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.stop-war-page .project-description p {
+    margin-bottom: 22px;
+}
+
+/* =================================
+   DETAIL IMAGES
+================================= */
+
+.stop-war-page .project-details-images {
+    width: 90%;
+    max-width: 950px;
+    margin: 0 auto 50px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.stop-war-page .project-details-images .detail-image {
+    height: 180px;
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+.stop-war-page .project-details-images .detail-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.8);
+}
+
+/* First Image: Upper Part */
+.stop-war-page .detail-left img {
+    object-position: center 15%;
+    transform-origin: center 15%;
+}
+
+/* Second Image: Middle / Lower Part */
+.stop-war-page .detail-right img {
+    object-position: center 75%;
+    transform-origin: center 75%;
+}
+
+/* =================================
+   PROJECT INFORMATION
+================================= */
+
+.stop-war-page .project-information {
+    width: 70%;
+    max-width: 650px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr 0.8fr;
+    gap: 35px;
+    justify-content: center;
+}
+
+.stop-war-page .project-information h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.stop-war-page .project-information p {
+    font-size: 18px;
+}
+
+/* Footer */
+.stop-war-page .project-footer {
+    min-height: 40px;
+}
+
+/* =================================
+   IMAGE LIGHTBOX
+================================= */
+
+.stop-war-page .image-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.stop-war-page .image-lightbox.active {
+    display: flex;
+}
+
+.stop-war-page .image-lightbox img {
+    max-width: 90%;
+    max-height: 90vh;
+    object-fit: contain;
+}
+
+.stop-war-page .close-lightbox {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media screen and (max-width: 768px) {
+
+    .stop-war-page .project-details {
+        padding: 50px 5% 70px;
+    }
+
+    .stop-war-page .back-to-portfolio {
+        margin-top: 25px;
+        margin-bottom: 35px;
+    }
+
+    .stop-war-page .project-title {
+        font-size: 42px;
+        margin-bottom: 40px;
+    }
+
+    .stop-war-page .project-main-image {
+        width: 360px;
+        max-width: 85%;
+    }
+
+    .stop-war-page .project-description {
+        width: 90%;
+        margin-top: 45px;
+        margin-bottom: 40px;
+        font-size: 15px;
+    }
+
+    .stop-war-page .project-details-images {
+        width: 100%;
+        gap: 15px;
+    }
+
+    .stop-war-page .project-details-images .detail-image {
+        height: 140px;
+    }
+
+    .stop-war-page .project-information {
+        width: 90%;
+        gap: 15px;
+    }
+
+    .stop-war-page .project-information h3,
+    .stop-war-page .project-information p {
+        font-size: 15px;
+    }
+}
+
+/* Small Mobile Screens */
+@media screen and (max-width: 480px) {
+
+    .stop-war-page .project-details-images {
+        grid-template-columns: 1fr;
+    }
+
+    .stop-war-page .project-details-images .detail-image {
+        height: 180px;
+    }
+
+    .stop-war-page .project-information {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 25px;
+    }
+}
+
+
+/* FIX: STOP WAR IMAGE AND DESCRIPTION OVERLAP */
+
+.stop-war-page .project-main-image {
+    position: static !important;
+    display: block !important;
+    width: 430px !important;
+    max-width: 90% !important;
+    height: auto !important;
+    margin: 0 auto 85px !important;
+    float: none !important;
+    clear: both !important;
+}
+
+.stop-war-page .project-main-image img {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+}
+
+.stop-war-page .project-description {
+    position: static !important;
+    display: block !important;
+    width: 650px !important;
+    max-width: 90% !important;
+    height: auto !important;
+    margin: 0 auto 50px !important;
+    padding: 0 !important;
+    clear: both !important;
+    transform: none !important;
+}
+
+
+/* =========================================
+   INTERNAL CONFLICT - FINAL LAYOUT FIX
+========================================= */
+
+/* Header */
+.internal-conflict-page .top {
+    position: relative;
+    width: 100%;
+}
+
+/* Main Container */
+.internal-conflict-page .project-details {
+    display: block;
+    width: 100%;
+    padding: 75px 5.5% 100px;
+}
+
+/* Back to Portfolio */
+.internal-conflict-page .back-to-portfolio {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 0 65px;
+    font-size: 16px;
+}
+
+/* Project Title */
+.internal-conflict-page .project-title {
+    margin: 0 0 65px;
+    font-size: clamp(65px, 6vw, 85px);
+    line-height: 1.15;
+}
+
+/* Main Image */
+.internal-conflict-page .project-main-image {
+    display: block;
+    position: relative;
+    width: clamp(550px, 55vw, 750px);
+    max-width: 90%;
+    height: auto;
+    margin: 0 auto 45px !important;
+    overflow: visible;
+    float: none;
+}
+
+.internal-conflict-page .project-main-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+}
+
+/* Description */
+.internal-conflict-page .project-description {
+    display: block;
+    position: relative;
+    width: clamp(550px, 55vw, 750px);
+    max-width: 90%;
+    margin: 0 auto 65px !important;
+    padding: 0;
+    clear: both;
+    transform: none;
+    top: auto;
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+/* Detail Images */
+.internal-conflict-page .project-details-images {
+    width: 85%;
+    max-width: 1000px;
+    margin: 0 auto 65px !important;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+}
+
+/* Project Information */
+.internal-conflict-page .project-information {
+    margin: 0 auto !important;
+    display: grid;
+    grid-template-columns: auto auto auto;
+    justify-content: center;
+    gap: 85px;
+}
+
+/* Tablet */
+@media screen and (max-width: 1024px) {
+    .internal-conflict-page .project-main-image,
+    .internal-conflict-page .project-description {
+        width: 65%;
+    }
+
+    .internal-conflict-page .project-details-images {
+        width: 92%;
+    }
+
+    .internal-conflict-page .project-information {
+        gap: 45px;
+    }
+}
+
+/* Mobile */
+@media screen and (max-width: 768px) {
+    .internal-conflict-page .project-details {
+        padding: 55px 5% 65px;
+    }
+
+    .internal-conflict-page .back-to-portfolio {
+        margin-bottom: 45px;
+    }
+
+    .internal-conflict-page .project-title {
+        font-size: 48px;
+        margin-bottom: 45px;
+    }
+
+    .internal-conflict-page .project-main-image,
+    .internal-conflict-page .project-description {
+        width: 90%;
+        max-width: 100%;
+    }
+
+    .internal-conflict-page .project-main-image {
+        margin-bottom: 30px !important;
+    }
+
+    .internal-conflict-page .project-description {
+        margin-bottom: 45px !important;
+        font-size: 15px;
+    }
+
+    .internal-conflict-page .project-details-images {
+        width: 100%;
+        gap: 15px;
+        margin-bottom: 45px !important;
+    }
+
+    .internal-conflict-page .project-details-images .detail-image {
+        height: 160px;
+    }
+
+    .internal-conflict-page .project-information {
+        gap: 20px;
+    }
+}
+
+/* Small Mobile */
+@media screen and (max-width: 480px) {
+    .internal-conflict-page .project-title {
+        font-size: 38px;
+    }
+
+    .internal-conflict-page .project-details-images {
+        grid-template-columns: 1fr;
+    }
+
+    .internal-conflict-page .project-details-images .detail-image {
+        height: 190px;
+    }
+
+    .internal-conflict-page .project-information {
+        grid-template-columns: repeat(2, auto);
+        justify-content: start;
+        row-gap: 25px;
+    }
+}
+
+
+/* Internal Conflict - Back to Portfolio */
+.internal-conflict-page .back-to-portfolio {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 0 65px;
+    padding: 0;
+    font-size: 16px;
+    color: #49483D;
+    text-decoration: none;
+    align-self: flex-start;
+    transition: color 0.3s ease;
+}
+
+.internal-conflict-page .back-to-portfolio:hover {
+    color: #85836D;
+}
+
+
+
+
+/* =========================================
+   DREAM PROJECT PAGE
+========================================= */
+
+/* General Page */
+.dream-page {
+    background-color: #F1EDE4;
+    color: #49483D;
+}
+
+/* Header */
+.dream-page .top {
+    position: relative;
+    width: 100%;
+}
+
+/* Main Container */
+.dream-page .project-details {
+    width: 100%;
+    padding: 75px 5.5% 100px;
+    display: block;
+    box-sizing: border-box;
+}
+
+/* Back to Portfolio */
+.dream-page .back-to-portfolio {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 0 65px;
+    font-size: 16px;
+    color: #49483D;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.dream-page .back-to-portfolio:hover {
+    color: #85836D;
+}
+
+/* Project Title */
+.dream-page .project-title {
+    margin: 0 0 65px;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(65px, 6vw, 85px);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.15;
+    color: #49483D;
+}
+
+/* Main Image */
+.dream-page .project-main-image {
+    display: block;
+    position: relative;
+    width: clamp(400px, 42vw, 560px);
+    max-width: 90%;
+    height: auto;
+    margin: 0 auto 45px !important;
+    overflow: visible;
+}
+
+.dream-page .project-main-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    cursor: zoom-in;
+}
+
+/* Description */
+.dream-page .project-description {
+    display: block;
+    position: relative;
+    width: clamp(400px, 42vw, 560px);
+    max-width: 90%;
+    margin: 0 auto 65px !important;
+    padding: 0;
+    clear: both;
+    transform: none;
+    font-size: 17px;
+    line-height: 1.65;
+    color: #49483D;
+}
+
+.dream-page .project-description p {
+    margin: 0 0 24px;
+}
+
+/* Detail Images */
+.dream-page .project-details-images {
+    width: 85%;
+    max-width: 1000px;
+    margin: 0 auto 65px !important;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+}
+
+.dream-page .project-details-images .detail-image {
+    height: 210px;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.dream-page .project-details-images .detail-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.8);
+}
+
+/* Portrait Detail */
+.dream-page .detail-left img {
+    object-position: center 48%;
+}
+
+/* Nature Detail */
+.dream-page .detail-right img {
+    object-position: center 85%;
+}
+
+/* Project Information */
+.dream-page .project-information {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto !important;
+    padding: 10px 0;
+    display: grid;
+    grid-template-columns: auto auto auto;
+    justify-content: center;
+    gap: 85px;
+    color: #49483D;
+}
+
+.dream-page .project-information h3 {
+    margin: 0 0 14px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.dream-page .project-information p {
+    margin: 0;
+    font-size: 18px;
+}
+
+/* Lightbox */
+.dream-page .image-lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 40px;
+    box-sizing: border-box;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 9999;
+}
+
+.dream-page .image-lightbox.active {
+    display: flex;
+}
+
+.dream-page .image-lightbox img {
+    display: block;
+    max-width: 90%;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.dream-page .close-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: white;
+    font-size: 45px;
+    cursor: pointer;
+}
+
+/* Tablet */
+@media screen and (max-width: 1024px) {
+
+    .dream-page .project-main-image,
+    .dream-page .project-description {
+        width: 55%;
+    }
+
+    .dream-page .project-details-images {
+        width: 92%;
+        gap: 22px;
+    }
+
+    .dream-page .project-information {
+        gap: 45px;
+    }
+
+}
+
+/* Mobile */
+@media screen and (max-width: 768px) {
+
+    .dream-page .project-details {
+        padding: 55px 5% 65px;
+    }
+
+    .dream-page .back-to-portfolio {
+        margin-bottom: 45px;
+    }
+
+    .dream-page .project-title {
+        font-size: 48px;
+        margin-bottom: 45px;
+    }
+
+    .dream-page .project-main-image,
+    .dream-page .project-description {
+        width: 90%;
+        max-width: 100%;
+    }
+
+    .dream-page .project-main-image {
+        margin-bottom: 30px !important;
+    }
+
+    .dream-page .project-description {
+        margin-bottom: 45px !important;
+        font-size: 15px;
+    }
+
+    .dream-page .project-details-images {
+        width: 100%;
+        gap: 15px;
+        margin-bottom: 45px !important;
+    }
+
+    .dream-page .project-details-images .detail-image {
+        height: 160px;
+    }
+
+    .dream-page .project-information {
+        gap: 20px;
+    }
+
+}
+
+/* Small Mobile */
+@media screen and (max-width: 480px) {
+
+    .dream-page .project-title {
+        font-size: 38px;
+    }
+
+    .dream-page .project-details-images {
+        grid-template-columns: 1fr;
+    }
+
+    .dream-page .project-details-images .detail-image {
+        height: 190px;
+    }
+
+    .dream-page .project-information {
+        grid-template-columns: repeat(2, auto);
+        justify-content: start;
+        row-gap: 25px;
+    }
+
+    .dream-page .image-lightbox {
+        padding: 20px;
+    }
+
+    .dream-page .image-lightbox img {
+        max-width: 100%;
+        max-height: 85vh;
+    }
+
+    .dream-page .close-lightbox {
+        top: 15px;
+        right: 20px;
+        font-size: 38px;
+    }
+
+}
+
+
+/* ================================= */
+/* STOP POLLUTION PROJECT PAGE       */
+/* ================================= */
+
+
+/* Header */
+
+.stop-pollution-page .top {
+    position: relative;
+    width: 100%;
+}
+
+
+/* Main Container */
+
+.stop-pollution-page .project-details {
+    display: block;
+    width: 89%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px 0 100px;
+}
+
+
+/* Back to Portfolio */
+
+.stop-pollution-page .back-to-portfolio {
+    display: inline-block;
+    color: #49483D;
+    text-decoration: none;
+    font-size: 16px;
+    margin-bottom: 45px;
+    transition: color 0.3s ease;
+}
+
+.stop-pollution-page .back-to-portfolio:hover {
+    color: #85836D;
+}
+
+
+/* Project Title */
+
+.stop-pollution-page .project-title {
+    display: block;
+    width: 55%;
+    max-width: 650px;
+    margin: 0 auto 40px !important;
+
+    color: #49483D;
+    font-family: 'Aboli', sans-serif;
+    font-size: clamp(45px, 6vw, 75px);
+    font-weight: 400;
+    font-style: italic;
+    text-align: left;
+}
+
+
+/* Main Project Image */
+
+.stop-pollution-page .project-main-image {
+    display: block;
+    width: 55%;
+    max-width: 650px;
+    margin: 0 auto 45px !important;
+}
+
+.stop-pollution-page .project-main-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: zoom-in;
+}
+
+
+/* Project Description */
+
+.stop-pollution-page .project-description {
+    display: block;
+    width: 65%;
+    max-width: 750px;
+    margin: 0 auto 55px !important;
+
+    color: #49483D;
+    font-size: 17px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.stop-pollution-page .project-description p {
+    margin-bottom: 20px;
+}
+
+
+/* Detail Images */
+
+.stop-pollution-page .project-details-images {
+    display: grid;
+    width: 80%;
+    max-width: 950px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+
+    margin: 0 auto 55px;
+}
+
+.stop-pollution-page .detail-image {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.stop-pollution-page .detail-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* Left Detail Image */
+
+.stop-pollution-page .detail-left img {
+    object-position: center 25%;
+}
+
+
+/* Right Detail Image */
+
+.stop-pollution-page .detail-right img {
+    object-position: center 75%;
+}
+
+
+/* Project Information */
+
+.stop-pollution-page .project-information {
+    display: grid;
+    width: 80%;
+    max-width: 950px;
+
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+
+    margin: 0 auto !important;
+    padding: 35px 0;
+
+    text-align: center;
+    border-top: 1px solid #85836D;
+}
+
+.stop-pollution-page .project-information h3 {
+    color: #49483D;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.stop-pollution-page .project-information p {
+    color: #85836D;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* Lightbox */
+
+.stop-pollution-page .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    background: rgba(0, 0, 0, 0.92);
+
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.stop-pollution-page .lightbox.active {
+    display: flex;
+}
+
+.stop-pollution-page .lightbox img {
+    display: block;
+    max-width: 90%;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.stop-pollution-page .close-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+
+/* Tablet */
+
+@media screen and (max-width: 768px) {
+
+    .stop-pollution-page .project-details {
+        width: 90%;
+    }
+
+    .stop-pollution-page .project-title {
+        width: 75%;
+    }
+
+    .stop-pollution-page .project-main-image {
+        width: 75%;
+    }
+
+    .stop-pollution-page .project-description {
+        width: 85%;
+    }
+
+    .stop-pollution-page .project-details-images {
+        width: 90%;
+    }
+
+    .stop-pollution-page .detail-image {
+        height: 270px;
+    }
+
+    .stop-pollution-page .project-information {
+        width: 90%;
+    }
+
+}
+
+
+/* Mobile */
+
+@media screen and (max-width: 480px) {
+
+    .stop-pollution-page .project-details {
+        width: 92%;
+        padding-top: 20px;
+    }
+
+    .stop-pollution-page .back-to-portfolio {
+        margin-bottom: 35px;
+    }
+
+    .stop-pollution-page .project-title {
+        width: 100%;
+        font-size: 42px;
+    }
+
+    .stop-pollution-page .project-main-image {
+        width: 100%;
+    }
+
+    .stop-pollution-page .project-description {
+        width: 100%;
+        font-size: 15px;
+    }
+
+    .stop-pollution-page .project-details-images {
+        width: 100%;
+        grid-template-columns: 1fr;
+    }
+
+    .stop-pollution-page .detail-image {
+        height: 280px;
+    }
+
+    .stop-pollution-page .project-information {
+        width: 100%;
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 25px;
+    }
+
+}
+
+
+
+/* ================================= */
+/* CHARCOAL PORTRAIT PROJECT PAGE    */
+/* ================================= */
+
+
+/* Header */
+
+.charcoal-portrait-page .top {
+    position: relative;
+    width: 100%;
+}
+
+
+/* Main Container */
+
+.charcoal-portrait-page .project-details {
+    display: block;
+    width: 89%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px 0 100px;
+}
+
+
+/* Back to Portfolio */
+
+.charcoal-portrait-page .back-to-portfolio {
+    display: inline-block;
+    color: #49483D;
+    text-decoration: none;
+    font-size: 16px;
+    margin-bottom: 45px;
+    transition: color 0.3s ease;
+}
+
+.charcoal-portrait-page .back-to-portfolio:hover {
+    color: #85836D;
+}
+
+
+/* Project Title */
+
+.charcoal-portrait-page .project-title {
+    display: block;
+    width: 55%;
+    max-width: 650px;
+    margin: 0 auto 40px !important;
+
+    color: #49483D;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 6vw, 75px);
+    font-weight: 400;
+    font-style: italic;
+    text-align: left;
+}
+
+
+/* Main Project Image */
+
+.charcoal-portrait-page .project-main-image {
+    display: block;
+    width: 55%;
+    max-width: 650px;
+    margin: 0 auto 45px !important;
+}
+
+.charcoal-portrait-page .project-main-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: zoom-in;
+}
+
+
+/* Project Description */
+
+.charcoal-portrait-page .project-description {
+    display: block;
+    width: 65%;
+    max-width: 750px;
+    margin: 0 auto 55px !important;
+
+    color: #49483D;
+    font-size: 17px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.charcoal-portrait-page .project-description p {
+    margin-bottom: 20px;
+}
+
+
+/* Detail Images */
+
+.charcoal-portrait-page .project-details-images {
+    display: grid;
+    width: 80%;
+    max-width: 950px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+
+    margin: 0 auto 55px;
+}
+
+.charcoal-portrait-page .detail-image {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.charcoal-portrait-page .detail-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* Left Detail Image */
+
+.charcoal-portrait-page .detail-left img {
+    object-position: center 35%;
+}
+
+
+/* Right Detail Image */
+
+.charcoal-portrait-page .detail-right img {
+    object-position: center 75%;
+}
+
+
+/* Project Information */
+
+.charcoal-portrait-page .project-information {
+    display: grid;
+    width: 80%;
+    max-width: 950px;
+
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+
+    margin: 0 auto !important;
+    padding: 35px 0;
+
+    text-align: center;
+    border-top: 1px solid #85836D;
+}
+
+.charcoal-portrait-page .project-information h3 {
+    color: #49483D;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.charcoal-portrait-page .project-information p {
+    color: #85836D;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* Lightbox */
+
+.charcoal-portrait-page .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    background: rgba(0, 0, 0, 0.92);
+
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.charcoal-portrait-page .lightbox.active {
+    display: flex;
+}
+
+.charcoal-portrait-page .lightbox img {
+    display: block;
+    max-width: 90%;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.charcoal-portrait-page .close-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+
+/* Tablet */
+
+@media screen and (max-width: 768px) {
+
+    .charcoal-portrait-page .project-details {
+        width: 90%;
+    }
+
+    .charcoal-portrait-page .project-title {
+        width: 75%;
+    }
+
+    .charcoal-portrait-page .project-main-image {
+        width: 75%;
+    }
+
+    .charcoal-portrait-page .project-description {
+        width: 85%;
+    }
+
+    .charcoal-portrait-page .project-details-images {
+        width: 90%;
+    }
+
+    .charcoal-portrait-page .detail-image {
+        height: 270px;
+    }
+
+    .charcoal-portrait-page .project-information {
+        width: 90%;
+    }
+
+}
+
+
+/* Mobile */
+
+@media screen and (max-width: 480px) {
+
+    .charcoal-portrait-page .project-details {
+        width: 92%;
+        padding-top: 20px;
+    }
+
+    .charcoal-portrait-page .back-to-portfolio {
+        margin-bottom: 35px;
+    }
+
+    .charcoal-portrait-page .project-title {
+        width: 100%;
+        font-size: 42px;
+    }
+
+    .charcoal-portrait-page .project-main-image {
+        width: 100%;
+    }
+
+    .charcoal-portrait-page .project-description {
+        width: 100%;
+        font-size: 15px;
+    }
+
+    .charcoal-portrait-page .project-details-images {
+        width: 100%;
+        grid-template-columns: 1fr;
+    }
+
+    .charcoal-portrait-page .detail-image {
+        height: 280px;
+    }
+
+    .charcoal-portrait-page .project-information {
+        width: 100%;
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 25px;
+    }
+
+}
+
+
+
+
+/* ================================= */
+/* RAPUNZEL PROJECT PAGE             */
+/* ================================= */
+
+
+/* Header */
+
+.rapunzel-page .top {
+    position: relative;
+    width: 100%;
+}
+
+
+/* Main Container */
+
+.rapunzel-page .project-details {
+    display: block;
+    width: 89%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px 0 100px;
+}
+
+
+/* Back to Portfolio */
+
+.rapunzel-page .back-to-portfolio {
+    display: inline-block;
+    color: #49483D;
+    text-decoration: none;
+    font-size: 16px;
+    margin-bottom: 45px;
+    transition: color 0.3s ease;
+}
+
+.rapunzel-page .back-to-portfolio:hover {
+    color: #85836D;
+}
+
+
+/* Project Title */
+
+.rapunzel-page .project-title {
+    display: block;
+    width: 55%;
+    max-width: 650px;
+    margin: 0 auto 40px !important;
+
+    color: #49483D;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 6vw, 75px);
+    font-weight: 400;
+    font-style: italic;
+    text-align: left;
+}
+
+
+/* Main Project Image */
+
+.rapunzel-page .project-main-image {
+    display: block;
+    width: 55%;
+    max-width: 650px;
+    margin: 0 auto 45px !important;
+}
+
+.rapunzel-page .project-main-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: zoom-in;
+}
+
+
+/* Project Description */
+
+.rapunzel-page .project-description {
+    display: block;
+    width: 65%;
+    max-width: 750px;
+    margin: 0 auto 55px !important;
+
+    color: #49483D;
+    font-size: 17px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.rapunzel-page .project-description p {
+    margin-bottom: 20px;
+}
+
+
+/* Detail Images */
+
+.rapunzel-page .project-details-images {
+    display: grid;
+    width: 80%;
+    max-width: 950px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+
+    margin: 0 auto 55px;
+}
+
+.rapunzel-page .detail-image {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.rapunzel-page .detail-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* Left Detail Image - Rapunzel */
+
+.rapunzel-page .detail-left img {
+    object-position: center 45%;
+}
+
+
+/* Right Detail Image - Castle */
+
+.rapunzel-page .detail-right img {
+    object-position: center 20%;
+}
+
+
+/* Project Information */
+
+.rapunzel-page .project-information {
+    display: grid;
+    width: 80%;
+    max-width: 950px;
+
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+
+    margin: 0 auto !important;
+    padding: 35px 0;
+
+    text-align: center;
+    border-top: 1px solid #85836D;
+}
+
+.rapunzel-page .project-information h3 {
+    color: #49483D;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.rapunzel-page .project-information p {
+    color: #85836D;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* Lightbox */
+
+.rapunzel-page .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    background: rgba(0, 0, 0, 0.92);
+
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.rapunzel-page .lightbox.active {
+    display: flex;
+}
+
+.rapunzel-page .lightbox img {
+    display: block;
+    max-width: 90%;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.rapunzel-page .close-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+
+/* Tablet */
+
+@media screen and (max-width: 768px) {
+
+    .rapunzel-page .project-details {
+        width: 90%;
+    }
+
+    .rapunzel-page .project-title {
+        width: 75%;
+    }
+
+    .rapunzel-page .project-main-image {
+        width: 75%;
+    }
+
+    .rapunzel-page .project-description {
+        width: 85%;
+    }
+
+    .rapunzel-page .project-details-images {
+        width: 90%;
+    }
+
+    .rapunzel-page .detail-image {
+        height: 270px;
+    }
+
+    .rapunzel-page .project-information {
+        width: 90%;
+    }
+
+}
+
+
+/* Mobile */
+
+@media screen and (max-width: 480px) {
+
+    .rapunzel-page .project-details {
+        width: 92%;
+        padding-top: 20px;
+    }
+
+    .rapunzel-page .back-to-portfolio {
+        margin-bottom: 35px;
+    }
+
+    .rapunzel-page .project-title {
+        width: 100%;
+        font-size: 42px;
+    }
+
+    .rapunzel-page .project-main-image {
+        width: 100%;
+    }
+
+    .rapunzel-page .project-description {
+        width: 100%;
+        font-size: 15px;
+    }
+
+    .rapunzel-page .project-details-images {
+        width: 100%;
+        grid-template-columns: 1fr;
+    }
+
+    .rapunzel-page .detail-image {
+        height: 280px;
+    }
+
+    .rapunzel-page .project-information {
+        width: 100%;
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 25px;
+    }
+
+}
+
+
+
+
+/* =================================
+   HAIR STUDY PROJECT PAGE
+================================= */
+
+/* HEADER */
+
+.hair-study-page header {
+    width: 100%;
+    min-height: 90px;
+    padding: 25px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.hair-study-page .logo {
+    color: #49483D;
+    font-size: 30px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.hair-study-page header nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.hair-study-page header nav a {
+    color: #49483D;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+.hair-study-page header nav a:hover {
+    color: #85836D;
+}
+
+
+/* PROJECT DETAILS */
+
+.hair-study-page .project-details {
+    display: block;
+    width: 89%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px 0 100px;
+}
+
+
+/* BACK TO PORTFOLIO */
+
+.hair-study-page .back-to-portfolio {
+    display: inline-block;
+    color: #49483D;
+    text-decoration: none;
+    font-size: 16px;
+    margin-bottom: 45px;
+    transition: color 0.3s ease;
+}
+
+.hair-study-page .back-to-portfolio:hover {
+    color: #85836D;
+}
+
+
+/* PROJECT TITLE */
+
+.hair-study-page .project-title {
+    display: block;
+    width: 55%;
+    max-width: 650px;
+    margin: 0 auto 40px !important;
+    color: #49483D;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 6vw, 75px);
+    font-weight: 400;
+    font-style: italic;
+    text-align: left;
+}
+
+
+/* MAIN IMAGE */
+
+.hair-study-page .project-main-image {
+    display: block;
+    width: 55%;
+    max-width: 650px;
+    margin: 0 auto 45px !important;
+}
+
+.hair-study-page .project-main-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: zoom-in;
+}
+
+
+/* DESCRIPTION */
+
+.hair-study-page .project-description {
+    display: block;
+    width: 65%;
+    max-width: 750px;
+    margin: 0 auto 55px !important;
+    color: #49483D;
+    font-size: 17px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.hair-study-page .project-description p {
+    margin-bottom: 20px;
+}
+
+
+/* DETAIL IMAGES */
+
+.hair-study-page .project-details-images {
+    display: grid;
+    width: 80%;
+    max-width: 950px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin: 0 auto 55px;
+}
+
+.hair-study-page .detail-image {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.hair-study-page .detail-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hair-study-page .detail-left img {
+    object-position: 50% 30%;
+}
+
+.hair-study-page .detail-right img {
+    object-position: 50% 85%;
+}
+
+
+/* PROJECT INFORMATION */
+
+.hair-study-page .project-information {
+    display: grid;
+    width: 80%;
+    max-width: 950px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin: 0 auto !important;
+    padding: 35px 0;
+    text-align: center;
+    border-top: 1px solid #85836D;
+}
+
+.hair-study-page .project-information h3 {
+    color: #49483D;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.hair-study-page .project-information p {
+    color: #85836D;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* LIGHTBOX */
+
+.hair-study-page .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.92);
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.hair-study-page .lightbox.active {
+    display: flex;
+}
+
+.hair-study-page .lightbox img {
+    display: block;
+    max-width: 90%;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.hair-study-page .close-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media screen and (max-width: 768px) {
+
+    .hair-study-page header {
+        padding: 20px 4%;
+    }
+
+    .hair-study-page header nav {
+        gap: 18px;
+    }
+
+    .hair-study-page .project-details {
+        width: 90%;
+    }
+
+    .hair-study-page .project-title {
+        width: 75%;
+    }
+
+    .hair-study-page .project-main-image {
+        width: 75%;
+    }
+
+    .hair-study-page .project-description {
+        width: 85%;
+    }
+
+    .hair-study-page .project-details-images {
+        width: 90%;
+    }
+
+    .hair-study-page .detail-image {
+        height: 270px;
+    }
+
+    .hair-study-page .project-information {
+        width: 90%;
+    }
+}
+
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media screen and (max-width: 480px) {
+
+    .hair-study-page header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 4%;
+    }
+
+    .hair-study-page header nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hair-study-page header nav a {
+        font-size: 14px;
+    }
+
+    .hair-study-page .project-details {
+        width: 92%;
+        padding-top: 20px;
+    }
+
+    .hair-study-page .back-to-portfolio {
+        margin-bottom: 35px;
+    }
+
+    .hair-study-page .project-title {
+        width: 100%;
+        font-size: 42px;
+    }
+
+    .hair-study-page .project-main-image {
+        width: 100%;
+    }
+
+    .hair-study-page .project-description {
+        width: 100%;
+        font-size: 15px;
+    }
+
+    .hair-study-page .project-details-images {
+        width: 100%;
+        grid-template-columns: 1fr;
+    }
+
+    .hair-study-page .detail-image {
+        height: 280px;
+    }
+
+    .hair-study-page .project-information {
+        width: 100%;
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+}
+
+
+
+
+
+/* =================================
+   HIJAB PORTRAIT PROJECT PAGE
+================================= */
+
+
+/* HEADER */
+
+.hijab-portrait-page header {
+    width: 100%;
+    min-height: 90px;
+    padding: 25px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.hijab-portrait-page .logo {
+    color: #49483D;
+    font-size: 28px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.hijab-portrait-page header nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.hijab-portrait-page header nav a {
+    color: #49483D;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+.hijab-portrait-page header nav a:hover {
+    color: #85836D;
+}
+
+
+/* PROJECT DETAILS */
+
+.hijab-portrait-page .project-details {
+    display: block;
+    width: 89%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px 0 100px;
+}
+
+
+/* BACK TO PORTFOLIO */
+
+.hijab-portrait-page .back-to-portfolio {
+    display: inline-block;
+    color: #49483D;
+    text-decoration: none;
+    font-size: 16px;
+    margin-bottom: 45px;
+    transition: color 0.3s ease;
+}
+
+.hijab-portrait-page .back-to-portfolio:hover {
+    color: #85836D;
+}
+
+
+/* PROJECT TITLE */
+
+.hijab-portrait-page .project-title {
+    display: block;
+    width: 55%;
+    max-width: 650px;
+    margin: 0 auto 40px !important;
+    color: #49483D;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 6vw, 75px);
+    font-weight: 400;
+    font-style: italic;
+    text-align: left;
+}
+
+
+/* MAIN IMAGE */
+
+.hijab-portrait-page .project-main-image {
+    display: block;
+    width: 55%;
+    max-width: 650px;
+    margin: 0 auto 45px !important;
+}
+
+.hijab-portrait-page .project-main-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: zoom-in;
+}
+
+
+/* PROJECT DESCRIPTION */
+
+.hijab-portrait-page .project-description {
+    display: block;
+    width: 65%;
+    max-width: 750px;
+    margin: 0 auto 55px !important;
+    color: #49483D;
+    font-size: 17px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.hijab-portrait-page .project-description p {
+    margin-bottom: 20px;
+}
+
+
+/* DETAIL IMAGES */
+
+.hijab-portrait-page .project-details-images {
+    display: grid;
+    width: 80%;
+    max-width: 950px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin: 0 auto 55px;
+}
+
+.hijab-portrait-page .detail-image {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.hijab-portrait-page .detail-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hijab-portrait-page .detail-left img {
+    object-position: 50% 35%;
+}
+
+.hijab-portrait-page .detail-right img {
+    object-position: 50% 65%;
+}
+
+
+/* PROJECT INFORMATION */
+
+.hijab-portrait-page .project-information {
+    display: grid;
+    width: 80%;
+    max-width: 950px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin: 0 auto !important;
+    padding: 35px 0;
+    text-align: center;
+    border-top: 1px solid #85836D;
+}
+
+.hijab-portrait-page .project-information h3 {
+    color: #49483D;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.hijab-portrait-page .project-information p {
+    color: #85836D;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* LIGHTBOX */
+
+.hijab-portrait-page .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.92);
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.hijab-portrait-page .lightbox.active {
+    display: flex;
+}
+
+.hijab-portrait-page .lightbox img {
+    display: block;
+    max-width: 90%;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.hijab-portrait-page .close-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media screen and (max-width: 768px) {
+
+    .hijab-portrait-page header {
+        padding: 20px 4%;
+    }
+
+    .hijab-portrait-page .logo {
+        font-size: 26px;
+    }
+
+    .hijab-portrait-page header nav {
+        gap: 18px;
+    }
+
+    .hijab-portrait-page .project-details {
+        width: 90%;
+    }
+
+    .hijab-portrait-page .project-title {
+        width: 75%;
+    }
+
+    .hijab-portrait-page .project-main-image {
+        width: 75%;
+    }
+
+    .hijab-portrait-page .project-description {
+        width: 85%;
+    }
+
+    .hijab-portrait-page .project-details-images {
+        width: 90%;
+    }
+
+    .hijab-portrait-page .detail-image {
+        height: 270px;
+    }
+
+    .hijab-portrait-page .project-information {
+        width: 90%;
+    }
+
+}
+
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media screen and (max-width: 480px) {
+
+    .hijab-portrait-page header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 4%;
+    }
+
+    .hijab-portrait-page .logo {
+        font-size: 26px;
+    }
+
+    .hijab-portrait-page header nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hijab-portrait-page header nav a {
+        font-size: 14px;
+    }
+
+    .hijab-portrait-page .project-details {
+        width: 92%;
+        padding-top: 20px;
+    }
+
+    .hijab-portrait-page .back-to-portfolio {
+        margin-bottom: 35px;
+    }
+
+    .hijab-portrait-page .project-title {
+        width: 100%;
+        font-size: 42px;
+    }
+
+    .hijab-portrait-page .project-main-image {
+        width: 100%;
+    }
+
+    .hijab-portrait-page .project-description {
+        width: 100%;
+        font-size: 15px;
+    }
+
+    .hijab-portrait-page .project-details-images {
+        width: 100%;
+        grid-template-columns: 1fr;
+    }
+
+    .hijab-portrait-page .detail-image {
+        height: 280px;
+    }
+
+    .hijab-portrait-page .project-information {
+        width: 100%;
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+}
+
+
+
+
+/* =================================
+   GRAPHITE PORTRAIT PROJECT PAGE
+================================= */
+
+
+/* HEADER */
+
+.graphite-portrait-page header {
+    width: 100%;
+    min-height: 90px;
+    padding: 25px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.graphite-portrait-page .logo {
+    color: #49483D;
+    font-size: 28px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.graphite-portrait-page header nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.graphite-portrait-page header nav a {
+    color: #49483D;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+.graphite-portrait-page header nav a:hover {
+    color: #85836D;
+}
+
+
+/* PROJECT DETAILS */
+
+.graphite-portrait-page .project-details {
+    display: block;
+    width: 89%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px 0 100px;
+}
+
+
+/* BACK TO PORTFOLIO */
+
+.graphite-portrait-page .back-to-portfolio {
+    display: inline-block;
+    color: #49483D;
+    text-decoration: none;
+    font-size: 16px;
+    margin-bottom: 45px;
+    transition: color 0.3s ease;
+}
+
+.graphite-portrait-page .back-to-portfolio:hover {
+    color: #85836D;
+}
+
+
+/* PROJECT TITLE */
+
+.graphite-portrait-page .project-title {
+    display: block;
+    width: 55%;
+    max-width: 650px;
+    margin: 0 auto 40px !important;
+    color: #49483D;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 6vw, 75px);
+    font-weight: 400;
+    font-style: italic;
+    text-align: left;
+}
+
+
+/* MAIN IMAGE */
+
+.graphite-portrait-page .project-main-image {
+    display: block;
+    width: 55%;
+    max-width: 650px;
+    margin: 0 auto 45px !important;
+}
+
+.graphite-portrait-page .project-main-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: zoom-in;
+}
+
+
+/* PROJECT DESCRIPTION */
+
+.graphite-portrait-page .project-description {
+    display: block;
+    width: 65%;
+    max-width: 750px;
+    margin: 0 auto 55px !important;
+    color: #49483D;
+    font-size: 17px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.graphite-portrait-page .project-description p {
+    margin-bottom: 20px;
+}
+
+
+/* DETAIL IMAGES */
+
+.graphite-portrait-page .project-details-images {
+    display: grid;
+    width: 80%;
+    max-width: 950px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin: 0 auto 55px;
+}
+
+.graphite-portrait-page .detail-image {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.graphite-portrait-page .detail-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.graphite-portrait-page .detail-left img {
+    object-position: 50% 35%;
+}
+
+.graphite-portrait-page .detail-right img {
+    object-position: 50% 70%;
+}
+
+
+/* PROJECT INFORMATION */
+
+.graphite-portrait-page .project-information {
+    display: grid;
+    width: 80%;
+    max-width: 950px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin: 0 auto !important;
+    padding: 35px 0;
+    text-align: center;
+    border-top: 1px solid #85836D;
+}
+
+.graphite-portrait-page .project-information h3 {
+    color: #49483D;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.graphite-portrait-page .project-information p {
+    color: #85836D;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* LIGHTBOX */
+
+.graphite-portrait-page .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.92);
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.graphite-portrait-page .lightbox.active {
+    display: flex;
+}
+
+.graphite-portrait-page .lightbox img {
+    display: block;
+    max-width: 90%;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.graphite-portrait-page .close-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media screen and (max-width: 768px) {
+
+    .graphite-portrait-page header {
+        padding: 20px 4%;
+    }
+
+    .graphite-portrait-page .logo {
+        font-size: 26px;
+    }
+
+    .graphite-portrait-page header nav {
+        gap: 18px;
+    }
+
+    .graphite-portrait-page .project-details {
+        width: 90%;
+    }
+
+    .graphite-portrait-page .project-title {
+        width: 75%;
+    }
+
+    .graphite-portrait-page .project-main-image {
+        width: 75%;
+    }
+
+    .graphite-portrait-page .project-description {
+        width: 85%;
+    }
+
+    .graphite-portrait-page .project-details-images {
+        width: 90%;
+    }
+
+    .graphite-portrait-page .detail-image {
+        height: 270px;
+    }
+
+    .graphite-portrait-page .project-information {
+        width: 90%;
+    }
+
+}
+
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media screen and (max-width: 480px) {
+
+    .graphite-portrait-page header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 4%;
+    }
+
+    .graphite-portrait-page .logo {
+        font-size: 26px;
+    }
+
+    .graphite-portrait-page header nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .graphite-portrait-page header nav a {
+        font-size: 14px;
+    }
+
+    .graphite-portrait-page .project-details {
+        width: 92%;
+        padding-top: 20px;
+    }
+
+    .graphite-portrait-page .back-to-portfolio {
+        margin-bottom: 35px;
+    }
+
+    .graphite-portrait-page .project-title {
+        width: 100%;
+        font-size: 42px;
+    }
+
+    .graphite-portrait-page .project-main-image {
+        width: 100%;
+    }
+
+    .graphite-portrait-page .project-description {
+        width: 100%;
+        font-size: 15px;
+    }
+
+    .graphite-portrait-page .project-details-images {
+        width: 100%;
+        grid-template-columns: 1fr;
+    }
+
+    .graphite-portrait-page .detail-image {
+        height: 280px;
+    }
+
+    .graphite-portrait-page .project-information {
+        width: 100%;
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+}
+
+
+
+
+/* =================================
+   MALE PORTRAIT PROJECT PAGE
+================================= */
+
+
+/* HEADER */
+
+.male-portrait-page header {
+    width: 100%;
+    min-height: 90px;
+    padding: 25px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.male-portrait-page .logo {
+    color: #49483D;
+    font-size: 28px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.male-portrait-page header nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.male-portrait-page header nav a {
+    color: #49483D;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+.male-portrait-page header nav a:hover {
+    color: #85836D;
+}
+
+
+/* PROJECT DETAILS */
+
+.male-portrait-page .project-details {
+    display: block;
+    width: 89%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px 0 100px;
+}
+
+
+/* BACK TO PORTFOLIO */
+
+.male-portrait-page .back-to-portfolio {
+    display: inline-block;
+    color: #49483D;
+    text-decoration: none;
+    font-size: 16px;
+    margin-bottom: 45px;
+    transition: color 0.3s ease;
+}
+
+.male-portrait-page .back-to-portfolio:hover {
+    color: #85836D;
+}
+
+
+/* PROJECT TITLE */
+
+.male-portrait-page .project-title {
+    display: block;
+    width: 55%;
+    max-width: 650px;
+    margin: 0 auto 40px !important;
+    color: #49483D;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 6vw, 75px);
+    font-weight: 400;
+    font-style: italic;
+    text-align: left;
+}
+
+
+/* MAIN IMAGE */
+
+.male-portrait-page .project-main-image {
+    display: block;
+    width: 55%;
+    max-width: 650px;
+    margin: 0 auto 45px !important;
+}
+
+.male-portrait-page .project-main-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: zoom-in;
+}
+
+
+/* PROJECT DESCRIPTION */
+
+.male-portrait-page .project-description {
+    display: block;
+    width: 65%;
+    max-width: 750px;
+    margin: 0 auto 55px !important;
+    color: #49483D;
+    font-size: 17px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.male-portrait-page .project-description p {
+    margin-bottom: 20px;
+}
+
+
+/* DETAIL IMAGES */
+
+.male-portrait-page .project-details-images {
+    display: grid;
+    width: 80%;
+    max-width: 950px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin: 0 auto 55px;
+}
+
+.male-portrait-page .detail-image {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.male-portrait-page .detail-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.male-portrait-page .detail-left img {
+    object-position: 50% 35%;
+}
+
+.male-portrait-page .detail-right img {
+    object-position: 50% 75%;
+}
+
+
+/* PROJECT INFORMATION */
+
+.male-portrait-page .project-information {
+    display: grid;
+    width: 80%;
+    max-width: 950px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin: 0 auto !important;
+    padding: 35px 0;
+    text-align: center;
+    border-top: 1px solid #85836D;
+}
+
+.male-portrait-page .project-information h3 {
+    color: #49483D;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.male-portrait-page .project-information p {
+    color: #85836D;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* LIGHTBOX */
+
+.male-portrait-page .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.92);
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.male-portrait-page .lightbox.active {
+    display: flex;
+}
+
+.male-portrait-page .lightbox img {
+    display: block;
+    max-width: 90%;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.male-portrait-page .close-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media screen and (max-width: 768px) {
+
+    .male-portrait-page header {
+        padding: 20px 4%;
+    }
+
+    .male-portrait-page .logo {
+        font-size: 26px;
+    }
+
+    .male-portrait-page header nav {
+        gap: 18px;
+    }
+
+    .male-portrait-page .project-details {
+        width: 90%;
+    }
+
+    .male-portrait-page .project-title {
+        width: 75%;
+    }
+
+    .male-portrait-page .project-main-image {
+        width: 75%;
+    }
+
+    .male-portrait-page .project-description {
+        width: 85%;
+    }
+
+    .male-portrait-page .project-details-images {
+        width: 90%;
+    }
+
+    .male-portrait-page .detail-image {
+        height: 270px;
+    }
+
+    .male-portrait-page .project-information {
+        width: 90%;
+    }
+
+}
+
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media screen and (max-width: 480px) {
+
+    .male-portrait-page header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 4%;
+    }
+
+    .male-portrait-page .logo {
+        font-size: 26px;
+    }
+
+    .male-portrait-page header nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .male-portrait-page header nav a {
+        font-size: 14px;
+    }
+
+    .male-portrait-page .project-details {
+        width: 92%;
+        padding-top: 20px;
+    }
+
+    .male-portrait-page .back-to-portfolio {
+        margin-bottom: 35px;
+    }
+
+    .male-portrait-page .project-title {
+        width: 100%;
+        font-size: 42px;
+    }
+
+    .male-portrait-page .project-main-image {
+        width: 100%;
+    }
+
+    .male-portrait-page .project-description {
+        width: 100%;
+        font-size: 15px;
+    }
+
+    .male-portrait-page .project-details-images {
+        width: 100%;
+        grid-template-columns: 1fr;
+    }
+
+    .male-portrait-page .detail-image {
+        height: 280px;
+    }
+
+    .male-portrait-page .project-information {
+        width: 100%;
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+}
+
+
+
+/* =================================
+   BEARDED PORTRAIT PROJECT PAGE
+================================= */
+
+
+/* HEADER */
+
+.bearded-portrait-page header {
+    width: 100%;
+    min-height: 90px;
+    padding: 25px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.bearded-portrait-page .logo {
+    color: #49483D;
+    font-size: 28px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.bearded-portrait-page header nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.bearded-portrait-page header nav a {
+    color: #49483D;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+.bearded-portrait-page header nav a:hover {
+    color: #85836D;
+}
+
+
+/* PROJECT DETAILS */
+
+.bearded-portrait-page .project-details {
+    display: block;
+    width: 89%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px 0 100px;
+}
+
+
+/* BACK TO PORTFOLIO */
+
+.bearded-portrait-page .back-to-portfolio {
+    display: inline-block;
+    color: #49483D;
+    text-decoration: none;
+    font-size: 16px;
+    margin-bottom: 45px;
+    transition: color 0.3s ease;
+}
+
+.bearded-portrait-page .back-to-portfolio:hover {
+    color: #85836D;
+}
+
+
+/* PROJECT TITLE */
+
+.bearded-portrait-page .project-title {
+    display: block;
+    width: 55%;
+    max-width: 650px;
+    margin: 0 auto 40px !important;
+    color: #49483D;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 6vw, 75px);
+    font-weight: 400;
+    font-style: italic;
+    text-align: left;
+}
+
+
+/* MAIN IMAGE */
+
+.bearded-portrait-page .project-main-image {
+    display: block;
+    width: 55%;
+    max-width: 650px;
+    margin: 0 auto 45px !important;
+}
+
+.bearded-portrait-page .project-main-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: zoom-in;
+}
+
+
+/* PROJECT DESCRIPTION */
+
+.bearded-portrait-page .project-description {
+    display: block;
+    width: 65%;
+    max-width: 750px;
+    margin: 0 auto 55px !important;
+    color: #49483D;
+    font-size: 17px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.bearded-portrait-page .project-description p {
+    margin-bottom: 20px;
+}
+
+
+/* DETAIL IMAGES */
+
+.bearded-portrait-page .project-details-images {
+    display: grid;
+    width: 80%;
+    max-width: 950px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin: 0 auto 55px;
+}
+
+.bearded-portrait-page .detail-image {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.bearded-portrait-page .detail-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.bearded-portrait-page .detail-left img {
+    object-position: 50% 35%;
+}
+
+.bearded-portrait-page .detail-right img {
+    object-position: 50% 75%;
+}
+
+
+/* PROJECT INFORMATION */
+
+.bearded-portrait-page .project-information {
+    display: grid;
+    width: 80%;
+    max-width: 950px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin: 0 auto !important;
+    padding: 35px 0;
+    text-align: center;
+    border-top: 1px solid #85836D;
+}
+
+.bearded-portrait-page .project-information h3 {
+    color: #49483D;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.bearded-portrait-page .project-information p {
+    color: #85836D;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* LIGHTBOX */
+
+.bearded-portrait-page .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.92);
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.bearded-portrait-page .lightbox.active {
+    display: flex;
+}
+
+.bearded-portrait-page .lightbox img {
+    display: block;
+    max-width: 90%;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.bearded-portrait-page .close-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media screen and (max-width: 768px) {
+
+    .bearded-portrait-page header {
+        padding: 20px 4%;
+    }
+
+    .bearded-portrait-page .logo {
+        font-size: 26px;
+    }
+
+    .bearded-portrait-page header nav {
+        gap: 18px;
+    }
+
+    .bearded-portrait-page .project-details {
+        width: 90%;
+    }
+
+    .bearded-portrait-page .project-title {
+        width: 75%;
+    }
+
+    .bearded-portrait-page .project-main-image {
+        width: 75%;
+    }
+
+    .bearded-portrait-page .project-description {
+        width: 85%;
+    }
+
+    .bearded-portrait-page .project-details-images {
+        width: 90%;
+    }
+
+    .bearded-portrait-page .detail-image {
+        height: 270px;
+    }
+
+    .bearded-portrait-page .project-information {
+        width: 90%;
+    }
+
+}
+
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media screen and (max-width: 480px) {
+
+    .bearded-portrait-page header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 4%;
+    }
+
+    .bearded-portrait-page .logo {
+        font-size: 26px;
+    }
+
+    .bearded-portrait-page header nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .bearded-portrait-page header nav a {
+        font-size: 14px;
+    }
+
+    .bearded-portrait-page .project-details {
+        width: 92%;
+        padding-top: 20px;
+    }
+
+    .bearded-portrait-page .back-to-portfolio {
+        margin-bottom: 35px;
+    }
+
+    .bearded-portrait-page .project-title {
+        width: 100%;
+        font-size: 42px;
+    }
+
+    .bearded-portrait-page .project-main-image {
+        width: 100%;
+    }
+
+    .bearded-portrait-page .project-description {
+        width: 100%;
+        font-size: 15px;
+    }
+
+    .bearded-portrait-page .project-details-images {
+        width: 100%;
+        grid-template-columns: 1fr;
+    }
+
+    .bearded-portrait-page .detail-image {
+        height: 280px;
+    }
+
+    .bearded-portrait-page .project-information {
+        width: 100%;
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+}
+
+
+
+
+/* =================================
+   WRAPPED IN SILENCE PROJECT PAGE
+================================= */
+
+
+/* HEADER */
+
+.wrapped-silence-page header {
+    width: 100%;
+    min-height: 90px;
+    padding: 25px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.wrapped-silence-page .logo {
+    color: #49483D;
+    font-size: 28px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.wrapped-silence-page header nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.wrapped-silence-page header nav a {
+    color: #49483D;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+.wrapped-silence-page header nav a:hover {
+    color: #85836D;
+}
+
+
+/* PROJECT DETAILS */
+
+.wrapped-silence-page .project-details {
+    display: block;
+    width: 89%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px 0 100px;
+}
+
+
+/* BACK TO PORTFOLIO */
+
+.wrapped-silence-page .back-to-portfolio {
+    display: inline-block;
+    color: #49483D;
+    text-decoration: none;
+    font-size: 16px;
+    margin-bottom: 45px;
+    transition: color 0.3s ease;
+}
+
+.wrapped-silence-page .back-to-portfolio:hover {
+    color: #85836D;
+}
+
+
+/* PROJECT TITLE */
+
+.wrapped-silence-page .project-title {
+    display: block;
+    width: 80%;
+    max-width: 950px;
+    margin: 0 auto 40px !important;
+    color: #49483D;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 6vw, 75px);
+    font-weight: 400;
+    font-style: italic;
+    text-align: left;
+}
+
+
+/* MAIN PROJECT GALLERY */
+
+.wrapped-silence-page .project-gallery {
+    display: grid;
+    width: 80%;
+    max-width: 950px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin: 0 auto 55px;
+    align-items: start;
+}
+
+.wrapped-silence-page .gallery-image {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.wrapped-silence-page .gallery-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: zoom-in;
+    transition: transform 0.4s ease;
+}
+
+.wrapped-silence-page .gallery-image img:hover {
+    transform: scale(1.02);
+}
+
+
+/* PROJECT DESCRIPTION */
+
+.wrapped-silence-page .project-description {
+    display: block;
+    width: 65%;
+    max-width: 750px;
+    margin: 0 auto 55px !important;
+    color: #49483D;
+    font-size: 17px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.wrapped-silence-page .project-description p {
+    margin-bottom: 20px;
+}
+
+
+/* SELECTED ARTWORK DETAILS */
+
+.wrapped-silence-page .project-details-images {
+    display: grid;
+    width: 80%;
+    max-width: 950px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin: 0 auto 55px;
+}
+
+.wrapped-silence-page .detail-image {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.wrapped-silence-page .detail-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.wrapped-silence-page .detail-left img {
+    object-position: 50% 42%;
+}
+
+.wrapped-silence-page .detail-right img {
+    object-position: 20% 38%;
+}
+
+
+/* PROJECT INFORMATION */
+
+.wrapped-silence-page .project-information {
+    display: grid;
+    width: 80%;
+    max-width: 950px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin: 0 auto !important;
+    padding: 35px 0;
+    text-align: center;
+    border-top: 1px solid #85836D;
+}
+
+.wrapped-silence-page .project-information h3 {
+    color: #49483D;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.wrapped-silence-page .project-information p {
+    color: #85836D;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* LIGHTBOX */
+
+.wrapped-silence-page .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.92);
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.wrapped-silence-page .lightbox.active {
+    display: flex;
+}
+
+.wrapped-silence-page .lightbox img {
+    display: block;
+    max-width: 90%;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.wrapped-silence-page .close-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media screen and (max-width: 768px) {
+
+    .wrapped-silence-page header {
+        padding: 20px 4%;
+    }
+
+    .wrapped-silence-page .logo {
+        font-size: 26px;
+    }
+
+    .wrapped-silence-page header nav {
+        gap: 18px;
+    }
+
+    .wrapped-silence-page .project-details {
+        width: 90%;
+    }
+
+    .wrapped-silence-page .project-title {
+        width: 90%;
+    }
+
+    .wrapped-silence-page .project-gallery {
+        width: 90%;
+        gap: 15px;
+    }
+
+    .wrapped-silence-page .project-description {
+        width: 85%;
+    }
+
+    .wrapped-silence-page .project-details-images {
+        width: 90%;
+    }
+
+    .wrapped-silence-page .detail-image {
+        height: 270px;
+    }
+
+    .wrapped-silence-page .project-information {
+        width: 90%;
+    }
+
+}
+
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media screen and (max-width: 480px) {
+
+    .wrapped-silence-page header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 4%;
+    }
+
+    .wrapped-silence-page .logo {
+        font-size: 26px;
+    }
+
+    .wrapped-silence-page header nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .wrapped-silence-page header nav a {
+        font-size: 14px;
+    }
+
+    .wrapped-silence-page .project-details {
+        width: 92%;
+        padding-top: 20px;
+    }
+
+    .wrapped-silence-page .back-to-portfolio {
+        margin-bottom: 35px;
+    }
+
+    .wrapped-silence-page .project-title {
+        width: 100%;
+        font-size: 42px;
+    }
+
+    .wrapped-silence-page .project-gallery {
+        width: 100%;
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .wrapped-silence-page .project-description {
+        width: 100%;
+        font-size: 15px;
+    }
+
+    .wrapped-silence-page .project-details-images {
+        width: 100%;
+        grid-template-columns: 1fr;
+    }
+
+    .wrapped-silence-page .detail-image {
+        height: 280px;
+    }
+
+    .wrapped-silence-page .project-information {
+        width: 100%;
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+}
+
+
+
+/* =================================
+   ARABIC LINGUISTICS PROJECT PAGE
+================================= */
+
+
+/* HEADER */
+
+.arabic-linguistics-page header {
+    width: 100%;
+    min-height: 90px;
+    padding: 25px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.arabic-linguistics-page .logo {
+    color: #49483D;
+    font-size: 28px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.arabic-linguistics-page header nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.arabic-linguistics-page header nav a {
+    color: #49483D;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+.arabic-linguistics-page header nav a:hover {
+    color: #85836D;
+}
+
+
+/* PROJECT DETAILS */
+
+.arabic-linguistics-page .project-details {
+    display: block;
+    width: 89%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px 0 100px;
+}
+
+
+/* BACK TO PORTFOLIO */
+
+.arabic-linguistics-page .back-to-portfolio {
+    display: inline-block;
+    color: #49483D;
+    text-decoration: none;
+    font-size: 16px;
+    margin-bottom: 45px;
+    transition: color 0.3s ease;
+}
+
+.arabic-linguistics-page .back-to-portfolio:hover {
+    color: #85836D;
+}
+
+
+/* PROJECT TITLE */
+
+.arabic-linguistics-page .project-title {
+    display: block;
+    width: 80%;
+    max-width: 950px;
+    margin: 0 auto 40px !important;
+    color: #49483D;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5.5vw, 68px);
+    font-weight: 400;
+    font-style: italic;
+    text-align: left;
+}
+
+
+/* MAIN PROJECT GALLERY */
+
+.arabic-linguistics-page .project-gallery {
+    display: grid;
+    width: 80%;
+    max-width: 950px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin: 0 auto 55px;
+    align-items: start;
+}
+
+.arabic-linguistics-page .gallery-image {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.arabic-linguistics-page .gallery-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: zoom-in;
+    transition: transform 0.4s ease;
+}
+
+.arabic-linguistics-page .gallery-image img:hover {
+    transform: scale(1.02);
+}
+
+
+/* PROJECT DESCRIPTION */
+
+.arabic-linguistics-page .project-description {
+    display: block;
+    width: 65%;
+    max-width: 750px;
+    margin: 0 auto 55px !important;
+    color: #49483D;
+    font-size: 17px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.arabic-linguistics-page .project-description p {
+    margin-bottom: 20px;
+}
+
+
+/* SELECTED ARTWORK DETAILS */
+
+.arabic-linguistics-page .project-details-images {
+    display: grid;
+    width: 80%;
+    max-width: 950px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin: 0 auto 55px;
+}
+
+.arabic-linguistics-page .detail-image {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.arabic-linguistics-page .detail-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.8);
+}
+
+/* Scholar illustration */
+.arabic-linguistics-page .detail-left img {
+    object-position: 50% 35%;
+}
+
+/* Arabic typography and text */
+.arabic-linguistics-page .detail-right img {
+    object-position: 50% 75%;
+}
+
+
+/* PROJECT INFORMATION */
+
+.arabic-linguistics-page .project-information {
+    display: grid;
+    width: 80%;
+    max-width: 950px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin: 0 auto !important;
+    padding: 35px 0;
+    text-align: center;
+    border-top: 1px solid #85836D;
+}
+
+.arabic-linguistics-page .project-information h3 {
+    color: #49483D;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.arabic-linguistics-page .project-information p {
+    color: #85836D;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* LIGHTBOX */
+
+.arabic-linguistics-page .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.92);
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.arabic-linguistics-page .lightbox.active {
+    display: flex;
+}
+
+.arabic-linguistics-page .lightbox img {
+    display: block;
+    max-width: 90%;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.arabic-linguistics-page .close-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media screen and (max-width: 768px) {
+
+    .arabic-linguistics-page header {
+        padding: 20px 4%;
+    }
+
+    .arabic-linguistics-page .logo {
+        font-size: 26px;
+    }
+
+    .arabic-linguistics-page header nav {
+        gap: 18px;
+    }
+
+    .arabic-linguistics-page .project-details {
+        width: 90%;
+    }
+
+    .arabic-linguistics-page .project-title {
+        width: 90%;
+    }
+
+    .arabic-linguistics-page .project-gallery {
+        width: 90%;
+        gap: 15px;
+    }
+
+    .arabic-linguistics-page .project-description {
+        width: 85%;
+    }
+
+    .arabic-linguistics-page .project-details-images {
+        width: 90%;
+    }
+
+    .arabic-linguistics-page .detail-image {
+        height: 270px;
+    }
+
+    .arabic-linguistics-page .project-information {
+        width: 90%;
+    }
+
+}
+
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media screen and (max-width: 480px) {
+
+    .arabic-linguistics-page header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 4%;
+    }
+
+    .arabic-linguistics-page .logo {
+        font-size: 26px;
+    }
+
+    .arabic-linguistics-page header nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .arabic-linguistics-page header nav a {
+        font-size: 14px;
+    }
+
+    .arabic-linguistics-page .project-details {
+        width: 92%;
+        padding-top: 20px;
+    }
+
+    .arabic-linguistics-page .back-to-portfolio {
+        margin-bottom: 35px;
+    }
+
+    .arabic-linguistics-page .project-title {
+        width: 100%;
+        font-size: 42px;
+    }
+
+    .arabic-linguistics-page .project-gallery {
+        width: 100%;
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .arabic-linguistics-page .project-description {
+        width: 100%;
+        font-size: 15px;
+    }
+
+    .arabic-linguistics-page .project-details-images {
+        width: 100%;
+        grid-template-columns: 1fr;
+    }
+
+    .arabic-linguistics-page .detail-image {
+        height: 280px;
+    }
+
+    .arabic-linguistics-page .project-information {
+        width: 100%;
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+}
+
+
+
+/* =================================
+   MOMENTS IN BETWEEN PROJECT PAGE
+================================= */
+
+
+/* HEADER */
+
+.moments-project-page header {
+    width: 100%;
+    min-height: 90px;
+    padding: 25px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.moments-project-page .logo {
+    color: #49483D;
+    font-size: 28px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.moments-project-page header nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.moments-project-page header nav a {
+    color: #49483D;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+.moments-project-page header nav a:hover {
+    color: #85836D;
+}
+
+
+/* PROJECT DETAILS */
+
+.moments-project-page .project-details {
+    display: block;
+    width: 89%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px 0 100px;
+}
+
+
+/* BACK TO PORTFOLIO */
+
+.moments-project-page .back-to-portfolio {
+    display: inline-block;
+    color: #49483D;
+    text-decoration: none;
+    font-size: 16px;
+    margin-bottom: 45px;
+    transition: color 0.3s ease;
+}
+
+.moments-project-page .back-to-portfolio:hover {
+    color: #85836D;
+}
+
+
+/* PROJECT TITLE */
+
+.moments-project-page .project-title {
+    display: block;
+    width: 80%;
+    max-width: 950px;
+    margin: 0 auto 40px !important;
+    color: #49483D;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5.5vw, 68px);
+    font-weight: 400;
+    font-style: italic;
+    text-align: left;
+}
+
+
+/* MAIN PROJECT GALLERY */
+
+.moments-project-page .project-gallery {
+    display: grid;
+    width: 80%;
+    max-width: 950px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 0 auto 55px;
+    align-items: start;
+}
+
+.moments-project-page .gallery-image {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.moments-project-page .gallery-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: zoom-in;
+    transition: transform 0.4s ease;
+}
+
+.moments-project-page .gallery-image img:hover {
+    transform: scale(1.02);
+}
+
+
+/* PROJECT DESCRIPTION */
+
+.moments-project-page .project-description {
+    display: block;
+    width: 65%;
+    max-width: 750px;
+    margin: 0 auto 55px !important;
+    color: #49483D;
+    font-size: 17px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.moments-project-page .project-description p {
+    margin-bottom: 20px;
+}
+
+
+/* SELECTED ARTWORK DETAILS */
+
+.moments-project-page .project-details-images {
+    display: grid;
+    width: 80%;
+    max-width: 950px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin: 0 auto 55px;
+}
+
+.moments-project-page .detail-image {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.moments-project-page .detail-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.8);
+}
+
+.moments-project-page .detail-left img {
+    object-position: 50% 65%;
+}
+
+.moments-project-page .detail-right img {
+    object-position: 15% 15%;
+}
+
+
+/* PROJECT INFORMATION */
+
+.moments-project-page .project-information {
+    display: grid;
+    width: 80%;
+    max-width: 950px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin: 0 auto !important;
+    padding: 35px 0;
+    text-align: center;
+    border-top: 1px solid #85836D;
+}
+
+.moments-project-page .project-information h3 {
+    color: #49483D;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.moments-project-page .project-information p {
+    color: #85836D;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* LIGHTBOX */
+
+.moments-project-page .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.92);
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.moments-project-page .lightbox.active {
+    display: flex;
+}
+
+.moments-project-page .lightbox img {
+    display: block;
+    max-width: 90%;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.moments-project-page .close-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media screen and (max-width: 768px) {
+
+    .moments-project-page header {
+        padding: 20px 4%;
+    }
+
+    .moments-project-page .logo {
+        font-size: 26px;
+    }
+
+    .moments-project-page header nav {
+        gap: 18px;
+    }
+
+    .moments-project-page .project-details {
+        width: 90%;
+    }
+
+    .moments-project-page .project-title {
+        width: 90%;
+    }
+
+    .moments-project-page .project-gallery {
+        width: 90%;
+        gap: 15px;
+    }
+
+    .moments-project-page .project-description {
+        width: 85%;
+    }
+
+    .moments-project-page .project-details-images {
+        width: 90%;
+    }
+
+    .moments-project-page .detail-image {
+        height: 270px;
+    }
+
+    .moments-project-page .project-information {
+        width: 90%;
+    }
+
+}
+
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media screen and (max-width: 480px) {
+
+    .moments-project-page header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 4%;
+    }
+
+    .moments-project-page .logo {
+        font-size: 26px;
+    }
+
+    .moments-project-page header nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .moments-project-page header nav a {
+        font-size: 14px;
+    }
+
+    .moments-project-page .project-details {
+        width: 92%;
+        padding-top: 20px;
+    }
+
+    .moments-project-page .back-to-portfolio {
+        margin-bottom: 35px;
+    }
+
+    .moments-project-page .project-title {
+        width: 100%;
+        font-size: 42px;
+    }
+
+    .moments-project-page .project-gallery {
+        width: 100%;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .moments-project-page .project-description {
+        width: 100%;
+        font-size: 15px;
+    }
+
+    .moments-project-page .project-details-images {
+        width: 100%;
+        grid-template-columns: 1fr;
+    }
+
+    .moments-project-page .detail-image {
+        height: 280px;
+    }
+
+    .moments-project-page .project-information {
+        width: 100%;
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+}
+
+
+
+
+/* =================================
+   SCANNED IMPRESSIONS PROJECT PAGE
+================================= */
+
+
+/* HEADER */
+
+.scanned-impressions-page header {
+    width: 100%;
+    min-height: 90px;
+    padding: 25px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.scanned-impressions-page .logo {
+    color: #49483D;
+    font-size: 28px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.scanned-impressions-page header nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.scanned-impressions-page header nav a {
+    color: #49483D;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+.scanned-impressions-page header nav a:hover {
+    color: #85836D;
+}
+
+
+/* PROJECT DETAILS */
+
+.scanned-impressions-page .project-details {
+    display: block;
+    width: 89%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px 0 100px;
+}
+
+
+/* BACK TO PORTFOLIO */
+
+.scanned-impressions-page .back-to-portfolio {
+    display: inline-block;
+    color: #49483D;
+    text-decoration: none;
+    font-size: 16px;
+    margin-bottom: 45px;
+    transition: color 0.3s ease;
+}
+
+.scanned-impressions-page .back-to-portfolio:hover {
+    color: #85836D;
+}
+
+
+/* PROJECT TITLE */
+
+.scanned-impressions-page .project-title {
+    display: block;
+    width: 80%;
+    max-width: 950px;
+    margin: 0 auto 40px !important;
+    color: #49483D;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5.5vw, 68px);
+    font-weight: 400;
+    font-style: italic;
+    text-align: left;
+}
+
+
+/* MAIN PROJECT GALLERY */
+
+.scanned-impressions-page .project-gallery {
+    display: grid;
+    width: 80%;
+    max-width: 950px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 0 auto 55px;
+    align-items: start;
+}
+
+.scanned-impressions-page .gallery-image {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: #F1EDE4;
+}
+
+.scanned-impressions-page .gallery-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: zoom-in;
+    transition: transform 0.4s ease;
+}
+
+.scanned-impressions-page .gallery-image img:hover {
+    transform: scale(1.02);
+}
+
+
+/* PROJECT DESCRIPTION */
+
+.scanned-impressions-page .project-description {
+    display: block;
+    width: 65%;
+    max-width: 750px;
+    margin: 0 auto 55px !important;
+    color: #49483D;
+    font-size: 17px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.scanned-impressions-page .project-description p {
+    margin-bottom: 20px;
+}
+
+
+/* SELECTED ARTWORK DETAILS */
+
+.scanned-impressions-page .project-details-images {
+    display: grid;
+    width: 80%;
+    max-width: 950px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin: 0 auto 55px;
+}
+
+.scanned-impressions-page .detail-image {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.scanned-impressions-page .detail-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.7);
+}
+
+/* Flower detail */
+.scanned-impressions-page .detail-left img {
+    object-position: 20% 15%;
+}
+
+/* Transparent fabric detail */
+.scanned-impressions-page .detail-right img {
+    object-position: 50% 85%;
+}
+
+
+/* PROJECT INFORMATION */
+
+.scanned-impressions-page .project-information {
+    display: grid;
+    width: 80%;
+    max-width: 950px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin: 0 auto !important;
+    padding: 35px 0;
+    text-align: center;
+    border-top: 1px solid #85836D;
+}
+
+.scanned-impressions-page .project-information h3 {
+    color: #49483D;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.scanned-impressions-page .project-information p {
+    color: #85836D;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* LIGHTBOX */
+
+.scanned-impressions-page .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.92);
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.scanned-impressions-page .lightbox.active {
+    display: flex;
+}
+
+.scanned-impressions-page .lightbox img {
+    display: block;
+    max-width: 90%;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.scanned-impressions-page .close-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media screen and (max-width: 768px) {
+
+    .scanned-impressions-page header {
+        padding: 20px 4%;
+    }
+
+    .scanned-impressions-page .logo {
+        font-size: 26px;
+    }
+
+    .scanned-impressions-page header nav {
+        gap: 18px;
+    }
+
+    .scanned-impressions-page .project-details {
+        width: 90%;
+    }
+
+    .scanned-impressions-page .project-title {
+        width: 90%;
+    }
+
+    .scanned-impressions-page .project-gallery {
+        width: 90%;
+        gap: 15px;
+    }
+
+    .scanned-impressions-page .project-description {
+        width: 85%;
+    }
+
+    .scanned-impressions-page .project-details-images {
+        width: 90%;
+    }
+
+    .scanned-impressions-page .detail-image {
+        height: 270px;
+    }
+
+    .scanned-impressions-page .project-information {
+        width: 90%;
+    }
+
+}
+
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media screen and (max-width: 480px) {
+
+    .scanned-impressions-page header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 4%;
+    }
+
+    .scanned-impressions-page .logo {
+        font-size: 26px;
+    }
+
+    .scanned-impressions-page header nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .scanned-impressions-page header nav a {
+        font-size: 14px;
+    }
+
+    .scanned-impressions-page .project-details {
+        width: 92%;
+        padding-top: 20px;
+    }
+
+    .scanned-impressions-page .back-to-portfolio {
+        margin-bottom: 35px;
+    }
+
+    .scanned-impressions-page .project-title {
+        width: 100%;
+        font-size: 42px;
+    }
+
+    .scanned-impressions-page .project-gallery {
+        width: 100%;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .scanned-impressions-page .project-description {
+        width: 100%;
+        font-size: 15px;
+    }
+
+    .scanned-impressions-page .project-details-images {
+        width: 100%;
+        grid-template-columns: 1fr;
+    }
+
+    .scanned-impressions-page .detail-image {
+        height: 280px;
+    }
+
+    .scanned-impressions-page .project-information {
+        width: 100%;
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+}
