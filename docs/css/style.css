@@ -1047,6 +1047,8 @@ html {
 
 body:has(.portfolio-page) .top {
     color: #49483D;
+    background-color: #F1EDE4;
+    z-index: 1000;
 }
 
 body:has(.portfolio-page) .top a {
@@ -1056,6 +1058,7 @@ body:has(.portfolio-page) .top a {
 body:has(.portfolio-page) .top a:hover {
     color: #85836D;
 }
+
 
 /* =========================================
    CATEGORIES NAVIGATION
