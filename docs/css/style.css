@@ -1147,11 +1147,11 @@ body:has(.portfolio-page) .top a:hover {
 ========================================= */
 
 #digital-illustration .project-card:first-child {
-    grid-column: 1 / span 2;
+    grid-column: 2 / span 2;
 }
 
 #digital-illustration .project-card:last-child {
-    grid-column: 3 / span 2;
+    grid-column: 4 / span 2;
 }
 
 /* =========================================
